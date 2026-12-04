@@ -1,13 +1,15 @@
 # Progress: project-scaffold
 
-Status: implementing    Round: 1    Branch: feat/project-scaffold
+Status: in-code-review    Round: 1    Branch: feat/project-scaffold
 Spec approved at: 46484f3cd926b9512335f5b810cdfa808f2b0945
 
 ## Next step
 
-Commit the frontend slice, then run the full check suite and write the hand-back
-summary. Docker is unavailable here, so the three Testcontainers-backed tests
-(AC-3, AC-4, AC-8 ok path) remain unexecuted; everything else is green.
+Implementation is complete and handed back for review. The only unexecuted
+checks are the four Testcontainers tests (AC-3, AC-4, the AC-8 ok path): Docker
+is not installed here. Build, format, unit, architecture, middleware, endpoint
+coverage and degraded-health tests pass, as do lint, test and build on the
+frontend.
 
 ## Plan
 
@@ -19,7 +21,7 @@ summary. Docker is unavailable here, so the three Testcontainers-backed tests
 - [x] Health slice backend: probe, service, controller against the bundle (AC-8, AC-6)
 - [x] Backend tests: domain, application, architecture, integration incl. tenant isolation and endpoint coverage (AC-2, AC-3, AC-4, AC-6, FR-1)
 - [x] Frontend: Angular workspace, generated client, health screen and tests (AC-7, AC-9, AC-10)
-- [ ] Docs sync (`ARCHITECTURE.md`, `docs/domain.md` if stale) and full check run
+- [x] Docs sync (`ARCHITECTURE.md`, `docs/domain.md` if stale) and full check run
 
 ## Log
 
@@ -43,6 +45,16 @@ summary. Docker is unavailable here, so the three Testcontainers-backed tests
   generated client is excluded from both (never edit generated code).
 - 2026-12-04: `.nvmrc` pins Node 22 LTS (NFR-7); this machine runs Node 26, so
   the lockfiles were produced with npm 11 there.
+- 2026-12-04: Checks: backend build + format clean; Domain/Application/
+  Architecture tests green; integration tests except the four Docker-backed ones
+  green (middleware FR-1, endpoint coverage AC-6, degraded health AC-8);
+  `npm --prefix api lint` and `bundle` green and byte-identical on rerun;
+  `npm ci` works in both npm roots; frontend lint, 4 tests and build green.
+  `dotnet test src/backend/Payloop.slnx` fails only on the Docker socket
+  (`npipe://./pipe/docker_engine`).
+- 2026-12-04: `ARCHITECTURE.md` and `docs/domain.md` were checked against the
+  code and needed no change: project layout, tenancy, DbUp, contract pipeline and
+  the bank_profiles entity already match.
 
 ## Fold-back (completed by /finish)
 

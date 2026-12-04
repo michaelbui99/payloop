@@ -1,7 +1,7 @@
 ---
 slug: project-scaffold
 title: Monorepo skeleton - backend, frontend, DB and contract pipeline
-status: implementing
+status: in-code-review
 tier: full
 depends_on: []
 adrs: [2, 3, 4, 6]

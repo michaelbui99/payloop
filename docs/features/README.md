@@ -5,7 +5,7 @@ to start. Update this table whenever a status changes.
 
 | Slug                  | Title                                              | Status | Depends on                                            |
 | --------------------- | -------------------------------------------------- | ------ | ----------------------------------------------------- |
-| `project-scaffold`    | Monorepo skeleton: backend, frontend, DB, gates     | approved |                                                    |
+| `project-scaffold`    | Monorepo skeleton: backend, frontend, DB, gates     | in-code-review |                                               |
 | `statement-import`    | Upload statements + column mapping                 | idea   | project-scaffold                                      |
 | `recurring-detection` | Detect recurring payments                          | idea   | statement-import                                      |
 | `categorization`      | Categorize recurring payments                      | idea   | recurring-detection                                   |
