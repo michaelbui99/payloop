@@ -200,9 +200,10 @@ erDiagram
   the health schema.
 - Serves: US-4.
 
-Contract files: `api/paths/health.yaml`, `api/components/schemas/health.yaml`,
-shared `ProblemDetails` and `ValidationProblemDetails` in
-`api/components/schemas/common.yaml`.
+Contract files: `api/paths/health/collection.yaml`, the
+`api/components/schemas/health/HealthResponse.yaml` schema, and the shared
+`api/components/schemas/common/ProblemDetails.yaml` and
+`api/components/schemas/common/ValidationProblemDetails.yaml`.
 
 ```mermaid
 sequenceDiagram
