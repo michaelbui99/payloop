@@ -1,12 +1,12 @@
 ---
 slug: project-scaffold
 title: Monorepo skeleton - backend, frontend, DB and contract pipeline
-status: approved
+status: implementing
 tier: full
 depends_on: []
 adrs: [2, 3, 4, 6]
 approved_on: 2026-12-04
-approved_commit:
+approved_commit: 46484f3cd926b9512335f5b810cdfa808f2b0945
 retired_ids: [2]
 ---
 
