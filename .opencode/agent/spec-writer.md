@@ -1,6 +1,7 @@
 ---
 description: Interviews the human and drafts, refines or amends a feature spec in docs/features. Never writes code.
 mode: all
+model: opencode-go/kimi-k3
 temperature: 0.3
 tools:
   bash: false
