@@ -41,7 +41,8 @@ licence exception.
 | NetArchTest         | Architecture tests                        | MIT                | no             |
 | Angular, Angular CLI | Frontend framework and tooling           | MIT                | no             |
 | Angular Material    | UI components                             | MIT                | no             |
-| ng-openapi-gen      | Generated API client                      | MIT                | no             |
+| ng-openapi-gen      | Generated API client from `api/payloop.v1.yaml` | MIT          | no             |
+| @redocly/cli        | OpenAPI lint + bundle for `api/`          | MIT                | yes, 2026-12-04 |
 | Vitest              | Frontend unit tests (Angular CLI default) | MIT                | no             |
 | Playwright          | End-to-end tests                          | Apache-2.0         | no             |
 | angular-eslint, Prettier | Frontend lint and format             | MIT                | no             |

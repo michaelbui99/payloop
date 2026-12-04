@@ -24,6 +24,7 @@ Single-user today, **designed to be multi-tenant** (see ADR-0003).
 | Need                              | File                                   |
 | --------------------------------- | -------------------------------------- |
 | System structure, boundaries      | `ARCHITECTURE.md`                      |
+| The HTTP contract                 | `api/openapi.yaml` (bundle: `api/payloop.v1.yaml`) |
 | Terms, entities, money/date rules | `docs/domain.md`                       |
 | Code style, testing, layering     | `docs/conventions.md`                  |
 | The development workflow          | `docs/workflow.md`                     |
@@ -43,10 +44,10 @@ Single-user today, **designed to be multi-tenant** (see ADR-0003).
 | Schema migrations  | DbUp (plain SQL scripts)                                               |
 | Validation         | FluentValidation (in services)                                         |
 | CSV                | CsvHelper behind our own parser interface                              |
-| API contract       | OpenAPI, generated from controllers, spec committed                    |
+| API contract       | OpenAPI 3.1, design-first: split YAML in `api/`, bundled and committed (ADR-0006) |
 | Backend tests      | xUnit v3, Testcontainers (Postgres), NetArchTest, NSubstitute          |
 | Frontend           | Angular (latest stable): standalone, signals, zoneless, Angular Material |
-| API client         | Generated from the OpenAPI spec (ng-openapi-gen)                       |
+| API client         | ng-openapi-gen from `api/payloop.v1.yaml`                              |
 | Frontend tests     | Vitest (Angular CLI default), Playwright for e2e                       |
 | Database           | PostgreSQL 18                                                          |
 | Repo               | Monorepo                                                               |
@@ -56,6 +57,7 @@ Decision: ADR-0002. Approved dependencies and licences: `docs/dependencies.md`.
 ## Repository layout
 
 ```
+api/                         OpenAPI source (paths, components) + bundled contract
 src/
   backend/
     Payloop.slnx
@@ -63,7 +65,7 @@ src/
     Payloop.Application/     services, repository interfaces, validators
     Payloop.Infrastructure/  EF Core, repositories, CSV parsers, tenant context
     Payloop.Database/        DbUp scripts (embedded SQL) + runner
-    Payloop.Api/             controllers, contracts, middleware, openapi/payloop.v1.json
+    Payloop.Api/             controllers, contracts, middleware
   frontend/                  Angular workspace
 tests/
   backend/                   Domain, Application, Integration, Architecture tests
@@ -84,15 +86,20 @@ data/private/                git-ignored; real data only
 docker compose up -d db
 dotnet run --project src/backend/Payloop.Database      # apply DbUp scripts
 
+# API contract (repo root)
+npm --prefix api ci
+npm --prefix api run lint                              # redocly lint
+npm --prefix api run bundle                            # writes api/payloop.v1.yaml
+
 # Backend (repo root)
-dotnet build src/backend/Payloop.slnx                  # also regenerates openapi spec
+dotnet build src/backend/Payloop.slnx
 dotnet test src/backend/Payloop.slnx
 dotnet format src/backend/Payloop.slnx --verify-no-changes
 dotnet run --project src/backend/Payloop.Api
 
 # Frontend (cd src/frontend)
 npm ci
-npm run api:generate                                   # client from the OpenAPI spec
+npm run api:generate                                   # client from api/payloop.v1.yaml
 npm run lint
 npm test -- --no-watch
 npm run build
@@ -102,9 +109,9 @@ npm start
 npm ci && npx playwright test
 ```
 
-After **any** API change: build the backend (regenerates
-`src/backend/Payloop.Api/openapi/payloop.v1.json`), commit the updated spec,
-then run `npm run api:generate`.
+After **any** API change: edit `api/paths` and `api/components`, run
+`npm --prefix api run bundle`, commit the source and `api/payloop.v1.yaml`, then
+run `npm run api:generate` in `src/frontend`.
 
 ## Ground rules
 
@@ -128,9 +135,11 @@ then run `npm run api:generate`.
    from `ITenantContext`. Never bypass the tenant query filter. See ADR-0003.
 7. **Layering is strict:** controllers call services; services call
    repositories; nothing skips a layer. No MediatR/mediator, no AutoMapper.
-8. **OpenAPI is the contract.** Controllers fully annotated; the frontend
-   calls the backend only through the generated client. Never edit generated
-   code. See ADR-0005.
+8. **OpenAPI is the contract.** The split YAML in `api/` is the source of truth;
+   `api/payloop.v1.yaml` is bundled from it and committed. Controllers implement
+   the contract and may not expose endpoints or fields it lacks; an
+   endpoint-coverage test keeps them in sync. The frontend calls the backend only
+   through the generated client. Never edit generated code. See ADR-0006.
 9. **Schema changes are new DbUp scripts.** Never edit a merged script. No EF
    migrations. See ADR-0004.
 10. **Small, verifiable steps.** Write tests alongside code. Reference
@@ -179,7 +188,7 @@ then run `npm run api:generate`.
 
 - All requirements in the spec (AC, FR, NFR, BR) are met and verified.
 - Backend build, tests and format check pass; frontend lint, tests and build pass.
-- `openapi/payloop.v1.json` is committed and in sync with the controllers.
+- `api/payloop.v1.yaml` is bundled from `api/` and committed; the endpoint-coverage test passes.
 - Cross-tenant isolation tests exist for any new tenant-owned data.
 - Reviewer's latest round has `verdict: "approve"` (no open blocker/major).
 - The spec, `ARCHITECTURE.md` and `docs/domain.md` match the code.

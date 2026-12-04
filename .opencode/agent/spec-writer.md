@@ -49,7 +49,9 @@ the ADRs in `docs/decisions/`, and any existing `docs/features/<slug>.md`.
 ## Stack-aware rules for specs
 - API sections are intent level for ASP.NET Core Controllers: route under
   `/api/v1`, a stable operationId, purpose, key fields, errors as ProblemDetails.
-  Exact schemas live in the committed OpenAPI spec; do not duplicate them.
+  Exact schemas live in `api/` (bundled to `api/payloop.v1.yaml`); do not
+  duplicate them. Name the `api/paths/<area>.yaml` and
+  `api/components/schemas/<area>.yaml` files an endpoint touches.
 - The tenant is never an API input. New tenant-owned data states its `tenant_id`
   handling and has a cross-tenant isolation test among its requirements.
 - Database changes are specified as DbUp scripts, never EF migrations. Money is

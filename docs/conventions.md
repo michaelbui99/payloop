@@ -59,8 +59,25 @@ Validation and errors:
 Logging: `ILogger` with message templates. Never log transaction descriptions,
 counterparties, amounts or account numbers; log ids and counts.
 
-## API (controllers + OpenAPI)
+## API (OpenAPI contract + controllers)
 
+### Contract source
+
+- Author the contract by hand under `api/`, OpenAPI 3.1, split by domain area:
+  `api/paths/<area>.yaml` for endpoints and
+  `api/components/schemas/<area>.yaml` for models; shared models live in
+  `common.yaml`, shared parameters and responses in `components/`.
+- Register every new file in its folder's `_index.yaml`. Route keys, schema
+  names and `operationId`s are stable: they become client method and type names.
+- `api/payloop.v1.yaml` is the bundled output. Never hand-edit it. Edit the
+  source, run `npm --prefix api run bundle`, and commit the source and the
+  bundle together.
+- `npm --prefix api run lint` (Redocly, recommended ruleset) must pass.
+
+### Controllers
+
+- Controllers implement the contract: no endpoint, status code or field the
+  contract does not declare. The endpoint-coverage integration test must pass.
 - `[ApiController]`, route prefix `api/v1/<resource>`, plural kebab-case nouns.
 - Controllers are thin: map contract -> service call -> map result -> contract.
 - Request/response contracts are `record`s in `Payloop.Api/Contracts/<Feature>/`.
@@ -75,7 +92,6 @@ counterparties, amounts or account numbers; log ids and counts.
 - File uploads: `multipart/form-data` with `IFormFile`, size limit configured,
   content type checked.
 - The tenant id is never a parameter, route segment or body field.
-- After any API change, rebuild and commit `openapi/payloop.v1.json`.
 
 ## Database and EF Core
 

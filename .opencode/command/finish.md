@@ -9,7 +9,7 @@ Finish feature `$ARGUMENTS`, following "Finishing" in `docs/workflow.md`.
    edits: ADRs or spec section 8 for durable decisions, the spec for deviations
    (non-behavioural only; if a deviation changes behaviour, stop and tell me),
    `docs/domain.md`, `ARCHITECTURE.md`, `docs/conventions.md`. Verify spec
-   sections 1-8 against the code and the committed OpenAPI.
+   sections 1-8 against the code and the committed OpenAPI bundle.
 3. Tell me every remaining `minor` and `nit` finding, and any log entry that
    looks worth keeping, before anything is deleted. Wait for my reply if any
    look worth keeping; otherwise continue.

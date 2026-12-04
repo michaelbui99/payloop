@@ -115,7 +115,8 @@ Precondition: the latest review round has `verdict: "approve"`.
      the human; do not just write it);
    - deviations from the spec are written into the spec (via the approval flow if
      they change behaviour);
-   - spec sections 1-8 are verified against the code and the committed OpenAPI;
+   - spec sections 1-8 are verified against the code and the committed OpenAPI
+     bundle;
    - `docs/domain.md` and `ARCHITECTURE.md` are updated;
    - new conventions go into `docs/conventions.md`.
 2. **Report.** Tell the human any remaining `minor` and `nit` findings. They
