@@ -1,9 +1,9 @@
 ---
 number: 5
 title: OpenAPI as the API contract; generated Angular client
-status: accepted
+status: superseded
 supersedes: []
-superseded_by:
+superseded_by: 6
 features: []
 date: 2026-12-04
 ---
