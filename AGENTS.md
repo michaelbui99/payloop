@@ -164,7 +164,9 @@ Layout and naming: `docs/conventions.md`, section API.
     against the gate in `docs/decisions/README.md`, and the human decides.
 15. **Conventional Commits** for every commit message and PR title, via the
     `conventional-commits` skill. Commit only as the workflow prescribes or when
-    asked. Never push, force-push, skip hooks or rewrite published commits.
+    asked. Never push, force-push, skip hooks or rewrite published commits. The
+    one exception: the `pull-request` skill pushes the feature branch (plain push,
+    never force) when it opens the PR at the end of `/finish`.
 
 ## Agents (`.opencode/agent/`)
 
@@ -188,7 +190,7 @@ subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
 | `/implement <slug>`    | Run `implementer` against an approved spec                    |
 | `/review <slug>`       | Run `reviewer` once and print the JSON                        |
 | `/feature-loop <slug>` | Orchestrate implement -> review rounds until approved, then finish |
-| `/finish <slug>`       | Fold back durable knowledge, mark done, delete `.work/<slug>/` |
+| `/finish <slug>`       | Fold back durable knowledge, mark done, delete `.work/<slug>/`, open the PR |
 | `/adr <topic>`         | Check a decision against the ADR gate; draft an ADR only if it passes |
 
 ## Skills (`.opencode/skills/`)
@@ -196,6 +198,7 @@ subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
 | Skill                  | Use when                                                             |
 | ---------------------- | -------------------------------------------------------------------- |
 | `conventional-commits` | Creating or amending a commit, suggesting a message, writing a PR title |
+| `pull-request`         | Last step of `/finish`: push `feat/<slug>` and open its PR against `main` |
 
 ## Definition of done (feature)
 
@@ -206,4 +209,4 @@ subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
 - Reviewer's latest round has `verdict: "approve"` (no open blocker/major).
 - The spec, `ARCHITECTURE.md` and `docs/domain.md` match the code.
 - `/finish` has run: durable knowledge folded back, status `done` in the spec and
-  in `docs/features/README.md`, and `.work/<slug>/` deleted.
+  in `docs/features/README.md`, `.work/<slug>/` deleted, and the PR opened.

@@ -104,7 +104,8 @@ semantics. Mark it **both** ways: `!` after the type/scope **and** a
 - Put real bank data in a message: no real merchant names, descriptions, amounts
   or account numbers from real statements.
 - Use `--no-verify`, amend or rebase commits that were already pushed, force-push,
-  or push at all unless the human asks.
+  or push at all unless the human asks. (The `pull-request` skill is the one
+  exception: it pushes the feature branch when opening the PR.)
 - Commit secrets, generated client code, build output or real bank data.
 
 ## Squash merges and PR titles
