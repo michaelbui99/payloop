@@ -16,7 +16,7 @@ resume if it is interrupted.
 
 ## Inputs
 `AGENTS.md`, `ARCHITECTURE.md`, `docs/domain.md`, `docs/conventions.md`,
-`docs/decisions/`, the spec, and `.work/<slug>/` (progress and the latest
+`docs/design-system.md` (UI work), `docs/decisions/`, the spec, and `.work/<slug>/` (progress and the latest
 `reviews/round-N.json`) if it exists.
 
 ## Start or resume

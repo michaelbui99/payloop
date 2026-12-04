@@ -56,8 +56,8 @@ the ADRs in `docs/decisions/`, and any existing `docs/features/<slug>.md`.
   integer minor units + currency.
 - Backend follows Controller -> Service -> Repository. No mediator, no generic
   repository.
-- Frontend: screens, Material components where it matters, loading/empty/error
-  states; the generated client only.
+- Frontend: screens, Material and `pl-*` components from `docs/design-system.md`,
+  loading/empty/error states; the generated client only.
 - Privacy: state what bank data is stored, logged and retained (an NFR).
 
 ## ADRs are a tight gate

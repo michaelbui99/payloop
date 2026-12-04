@@ -21,7 +21,9 @@ Notes:
   Central Package Management, `global.json`), `compose.yaml` for PostgreSQL,
   DbUp runner with the `tenants` table and default tenant, tenant context and
   query-filter infrastructure, error-handling middleware, OpenAPI generation
-  and client generation, test projects (including architecture tests), CI
+  and client generation, the design-system foundation (`styles/` tokens and
+  Material theme, self-hosted fonts and icons, light/dark toggle; see
+  `docs/design-system.md` §12), test projects (including architecture tests), CI
   (with checks that fail when `.work/` holds anything but its README, or when a
   PR title is not a Conventional Commit; the skill's `check-commit-msg.sh` can be
   reused for the latter).

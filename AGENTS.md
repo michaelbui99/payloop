@@ -26,6 +26,7 @@ Single-user today, **designed to be multi-tenant** (see ADR-0003).
 | System structure, boundaries      | `ARCHITECTURE.md`                      |
 | Terms, entities, money/date rules | `docs/domain.md`                       |
 | Code style, testing, layering     | `docs/conventions.md`                  |
+| UI: tokens, components, patterns  | `docs/design-system.md`                |
 | The development workflow          | `docs/workflow.md`                     |
 | The feature you are working on    | `docs/features/<slug>.md`              |
 | Resuming interrupted work         | `.work/<slug>/progress.md`             |
@@ -149,6 +150,8 @@ then run `npm run api:generate`.
 15. **Conventional Commits** for every commit message and PR title, via the
     `conventional-commits` skill. Commit only as the workflow prescribes or when
     asked. Never push, force-push, skip hooks or rewrite published commits.
+16. **UI follows `docs/design-system.md`.** Tokens only (no raw colours, font
+    sizes, radii or shadows); Angular Material first, `pl-*` components for the rest.
 
 ## Agents (`.opencode/agent/`)
 
