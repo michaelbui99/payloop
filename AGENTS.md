@@ -172,7 +172,7 @@ Layout and naming: `docs/conventions.md`, section API.
 
 | Agent         | Mode        | Model                             | Purpose                                               | Can edit code  |
 | ------------- | ----------- | --------------------------------- | ----------------------------------------------------- | -------------- |
-| `spec-writer` | primary/sub | session model (see below)         | Interviews the human, drafts and refines feature docs | No (docs only) |
+| `spec-writer` | primary/sub | `opencode-go/kimi-k3` (fallback)  | Interviews the human, drafts and refines feature docs | No (docs only) |
 | `implementer` | subagent    | `opencode-go/deepseek-v4.1-flash` | Implements an approved feature doc                    | Yes            |
 | `reviewer`    | subagent    | `opencode-go/glm-5.3`             | Reviews the implementation; outputs JSON findings     | No (read-only) |
 
@@ -180,7 +180,7 @@ Models are set in each agent's frontmatter, never in commands. The reviewer uses
 a different model family from the implementer on purpose; keep it that way.
 Spec work is normally done in Claude Code (Opus, on the owner's Claude
 subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
-`spec-writer` is the fallback and runs on whatever model the session uses.
+`spec-writer` is the fallback, on `opencode-go/kimi-k3`.
 
 ## Commands (`.opencode/command/`)
 
