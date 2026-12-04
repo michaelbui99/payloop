@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "payloop review round",
+  "type": "object",
+  "required": ["feature", "round", "commit", "verdict", "summary", "findings", "spec_conformance"],
+  "additionalProperties": false,
+  "properties": {
+    "feature": { "type": "string", "description": "Feature slug" },
+    "round": { "type": "integer", "minimum": 1 },
+    "commit": { "type": "string", "description": "Commit SHA or 'working-tree' that was reviewed" },
+    "verdict": { "enum": ["approve", "changes_requested"] },
+    "summary": { "type": "string", "description": "2-5 sentences" },
+    "previous_findings": {
+      "type": "array",
+      "description": "Status of every finding from the previous round (omit in round 1)",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["resolved", "unresolved", "dispute_accepted"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "category", "title", "description", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^R[0-9]+-[0-9]{2,}$", "description": "R<round>-<nn>, e.g. R1-03" },
+          "severity": { "enum": ["blocker", "major", "minor", "nit"] },
+          "category": {
+            "enum": ["correctness", "regression", "spec-conformance", "maintainability", "readability", "tests", "security", "privacy", "performance", "docs"]
+          },
+          "file": { "type": "string" },
+          "line_start": { "type": "integer", "minimum": 1 },
+          "line_end": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "suggestion": { "type": "string" },
+          "spec_ref": { "type": "string", "description": "AC-n / BR-n affected, if any" },
+          "status": { "enum": ["open"] }
+        }
+      }
+    },
+    "spec_conformance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "type": "string", "description": "AC-n or BR-n" },
+          "status": { "enum": ["met", "partial", "unmet", "untested"] },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
