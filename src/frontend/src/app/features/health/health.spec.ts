@@ -4,6 +4,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { apiErrorInterceptor } from '../../core/api-error.interceptor';
 import { HealthScreen } from './health';
 
+// AC-9: ok, degraded and error states render through the generated client,
+// with a retry action for degraded and error.
 describe('HealthScreen', () => {
   let http: HttpTestingController;
 
