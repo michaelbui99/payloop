@@ -77,7 +77,9 @@ previous round's JSON in `.work/<slug>/reviews/` if any.
   evaluation, repositories do not call `SaveChanges`.
 - API: `Name` (operationId), `ProducesResponseType` for all statuses incl.
   `ProblemDetails`, contracts are records, no domain/EF types exposed; contract
-  updated in `api/` with `api/payloop.v1.yaml` bundled and committed; no
+  updated in `api/` with `api/payloop.v1.yaml` bundled and committed; contract
+  files follow the layout and naming in `docs/conventions.md` (endpoints in
+  `paths/`, models in `components/`, every file registered in the root); no
   endpoint or field outside the contract; list endpoints paginated.
 - Validation in services via FluentValidation; errors map to `ProblemDetails`.
 - Async hygiene: `CancellationToken` passed through, no `.Result`/`.Wait()`,
