@@ -80,12 +80,18 @@ public sealed class LayeringTests
 
     private static IReadOnlyList<string> QueryableSignatures(Assembly assembly)
     {
-        return assembly.GetExportedTypes()
+        var methods = assembly.GetExportedTypes()
             .SelectMany(type => type.GetMethods(
                 BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
             .Where(method => IsQueryable(method.ReturnType) || method.GetParameters().Any(parameter => IsQueryable(parameter.ParameterType)))
-            .Select(method => $"{method.DeclaringType?.FullName}.{method.Name}")
-            .ToList();
+            .Select(method => $"{method.DeclaringType?.FullName}.{method.Name}");
+
+        var properties = assembly.GetExportedTypes()
+            .SelectMany(type => type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static))
+            .Where(property => IsQueryable(property.PropertyType))
+            .Select(property => $"{property.DeclaringType?.FullName}.{property.Name}");
+
+        return methods.Concat(properties).ToList();
     }
 
     private static bool IsQueryable(Type type)
