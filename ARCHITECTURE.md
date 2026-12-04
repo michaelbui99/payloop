@@ -119,15 +119,27 @@ Errors: services throw `ValidationException`, `NotFoundException` or
 
 ```mermaid
 flowchart LR
-    Src["api/openapi.yaml<br/>paths/*.yaml + components/*.yaml"] -->|"redocly bundle"| Spec["api/payloop.v1.yaml<br/>(committed)"]
+    subgraph Source["api/ (hand-written)"]
+        Root["openapi.yaml<br/>(registry)"]
+        Paths["paths/&lt;area&gt;/*.yaml<br/>(endpoints)"]
+        Comp["components/**<br/>(models, params, responses)"]
+        Root -->|"$ref"| Paths
+        Root -->|"$ref"| Comp
+        Paths -->|"$ref"| Comp
+    end
+    Source -->|"redocly lint + bundle"| Spec["api/payloop.v1.yaml<br/>(committed)"]
     Spec -->|"ng-openapi-gen"| Client["src/app/api/generated<br/>(git-ignored)"]
     Client --> Feat["Angular features"]
     Ctl["Controllers + contracts"] -. "endpoint-coverage test" .-> Spec
 ```
 
-The contract is authored by hand under `api/`, one file per domain area in
-`paths/` and `components/schemas/`, and bundled into `api/payloop.v1.yaml` with
-Redocly. The bundle is the single source of truth for the HTTP API: it is
+The contract is authored by hand under `api/` in three layers with one concern
+each: the root `openapi.yaml` registers every path and component; `paths/<area>/`
+holds endpoints only, one path item per file; `components/` holds models and
+shared parameters and responses only, one per file. References run root ->
+paths -> components and root -> components, never back. Redocly lints the source
+and bundles it into `api/payloop.v1.yaml`. Layout and naming rules are in
+`docs/conventions.md`. The bundle is the single source of truth for the HTTP API: it is
 committed, consumed by the client generator, and diffed in CI so it cannot drift
 from its source. Controllers implement it; an integration test asserts every
 operation in the bundle is implemented and vice versa. Feature docs describe the

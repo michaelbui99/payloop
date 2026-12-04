@@ -48,9 +48,11 @@ resume if it is interrupted.
    cross-tenant isolation integration test for new tenant-owned data.
 5. Database: add a new DbUp script (`YYYYMMDDHHmm_description.sql`); never edit an
    existing one; no EF migrations. Keep the EF mapping in sync.
-6. API: the contract comes first. Edit `api/paths/<area>.yaml` and
-   `api/components/schemas/<area>.yaml`, register new files in `_index.yaml`,
-   run `npm --prefix api run bundle`, and commit `api/payloop.v1.yaml` with the
+6. API: the contract comes first. Endpoints go in `api/paths/<area>/` (one path
+   item per file), models in `api/components/` (one per file, no inline body
+   schemas in path files); register every new file in `api/openapi.yaml`;
+   follow the naming in `docs/conventions.md`. Run `npm --prefix api run lint`
+   and `npm --prefix api run bundle`, and commit `api/payloop.v1.yaml` with the
    source. Then annotate controllers to match (`Name`, `ProducesResponseType`,
    `ProblemDetails`) and run `npm run api:generate` in `src/frontend`. Never add
    an endpoint or field the contract does not declare; if the contract must

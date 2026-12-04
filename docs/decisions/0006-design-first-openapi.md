@@ -1,6 +1,6 @@
 ---
 number: 6
-title: Design-first OpenAPI contract; split sources, one bundled artifact
+title: Design-first OpenAPI contract; paths and components split, one bundled artifact
 status: proposed
 supersedes: [5]
 superseded_by:
@@ -20,22 +20,27 @@ date: 2026-12-04
 
 The API is the contract between the backend and the Angular client (ADR-0005).
 One generated JSON is the truth, but it is unreadable in review and cannot exist
-before the controllers do. We want small, navigable contract files, one per
-domain area, and a frontend that can be built against the contract first.
+before the controllers do. We want small, navigable contract files grouped by
+domain area, with endpoints and models kept apart, and a frontend that can be
+built against the contract first.
 
 ## Decision
 
-We will author the OpenAPI 3.1 document by hand under `api/`, split by domain
-area:
+We will author the OpenAPI 3.1 document by hand under `api/`, split into three
+layers with one concern each, connected only by relative `$ref`s:
 
-- `api/openapi.yaml` — root: info, servers, tags, security, `$ref`s to indexes.
-- `api/paths/_index.yaml` — maps each route to a path file.
-- `api/paths/<area>.yaml` — the path item for one area.
-- `api/components/schemas/_index.yaml` — maps each schema name to a schema file.
-- `api/components/schemas/<area>.yaml` — models for one area; shared models in
-  `common.yaml`.
-- `api/components/parameters|responses/_index.yaml` — shared parameters and
-  responses.
+- **Root** (`api/openapi.yaml`) — info, servers, tags, security, and the
+  registry: every path mapped to its path file, every component name mapped to
+  its file. It is the only file that knows the whole API and the only place
+  component names are chosen.
+- **Paths** (`api/paths/<area>/*.yaml`) — endpoints only: one path item per
+  file, holding operations, parameters and status codes. Request and response
+  bodies `$ref` a schema; no models are defined here.
+- **Components** (`api/components/{schemas,parameters,responses,...}/`) — models
+  and reusable pieces only, one per file, in area folders (`common/` for shared
+  ones). They do not reference paths.
+
+File naming and the rules live in `docs/conventions.md`.
 
 `@redocly/cli` lints the source and bundles it into `api/payloop.v1.yaml`, which
 is committed and is the only artifact consumed by `ng-openapi-gen`. CI fails if
@@ -55,6 +60,9 @@ test; the generated client and review cover it.
   schema drift, but adds a second generator and noisy diffs for a small API.
 - **One hand-written document:** navigable only by search; grows with every
   feature.
+- **One file per domain area behind `_index.yaml` maps:** fewer files, but an
+  area has several paths while a path-item file holds one, and `$ref` on the
+  whole `paths` or `components.schemas` object is not valid OpenAPI.
 
 ## Consequences
 
@@ -65,12 +73,18 @@ test; the generated client and review cover it.
   sides own it. The "API contract" and "API client" rows of ADR-0002's tech-stack
   table are read through this ADR.
 - A second npm root, `api/package.json`, holds the Redocly tooling.
+- The root grows by one line per path and per component; in exchange it is a
+  reviewable table of contents, and generated type names are set in one place.
+- The scaffold must confirm that the bundle resolves file `$ref`s to the
+  registered component names rather than inlining copies, so the generated client
+  gets named types.
 
 ## Enforcement
 
-CI: `redocly lint`, `redocly bundle`, and a diff check on
-`api/payloop.v1.yaml`; the endpoint-coverage integration test; reviewer checklist
-(no endpoint or field outside the contract).
+CI: `redocly lint` (including a rule against inline object schemas in path
+files), `redocly bundle`, and a diff check on `api/payloop.v1.yaml`; the
+endpoint-coverage integration test; reviewer checklist (no endpoint or field
+outside the contract, files follow the layout).
 
 ## Revisit when
 

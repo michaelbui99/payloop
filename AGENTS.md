@@ -44,7 +44,7 @@ Single-user today, **designed to be multi-tenant** (see ADR-0003).
 | Schema migrations  | DbUp (plain SQL scripts)                                               |
 | Validation         | FluentValidation (in services)                                         |
 | CSV                | CsvHelper behind our own parser interface                              |
-| API contract       | OpenAPI 3.1, design-first: split YAML in `api/`, bundled and committed (ADR-0006) |
+| API contract       | OpenAPI 3.1, design-first in `api/`: paths and components in separate files, bundled and committed (ADR-0006) |
 | Backend tests      | xUnit v3, Testcontainers (Postgres), NetArchTest, NSubstitute          |
 | Frontend           | Angular (latest stable): standalone, signals, zoneless, Angular Material |
 | API client         | ng-openapi-gen from `api/payloop.v1.yaml`                              |
@@ -57,7 +57,11 @@ Decision: ADR-0002. Approved dependencies and licences: `docs/dependencies.md`.
 ## Repository layout
 
 ```
-api/                         OpenAPI source (paths, components) + bundled contract
+api/                         OpenAPI contract (ADR-0006)
+  openapi.yaml               root: registers every path and component
+  paths/<area>/              endpoints, one path item per file
+  components/                models, parameters, responses, one per file
+  payloop.v1.yaml            bundled output (committed, never hand-edited)
 src/
   backend/
     Payloop.slnx
@@ -109,9 +113,11 @@ npm start
 npm ci && npx playwright test
 ```
 
-After **any** API change: edit `api/paths` and `api/components`, run
-`npm --prefix api run bundle`, commit the source and `api/payloop.v1.yaml`, then
-run `npm run api:generate` in `src/frontend`.
+After **any** API change: edit endpoints in `api/paths/<area>/` and models in
+`api/components/`, register new files in `api/openapi.yaml`, run
+`npm --prefix api run lint` and `npm --prefix api run bundle`, commit the source
+and `api/payloop.v1.yaml`, then run `npm run api:generate` in `src/frontend`.
+Layout and naming: `docs/conventions.md`, section API.
 
 ## Ground rules
 
@@ -135,9 +141,11 @@ run `npm run api:generate` in `src/frontend`.
    from `ITenantContext`. Never bypass the tenant query filter. See ADR-0003.
 7. **Layering is strict:** controllers call services; services call
    repositories; nothing skips a layer. No MediatR/mediator, no AutoMapper.
-8. **OpenAPI is the contract.** The split YAML in `api/` is the source of truth;
-   `api/payloop.v1.yaml` is bundled from it and committed. Controllers implement
-   the contract and may not expose endpoints or fields it lacks; an
+8. **OpenAPI is the contract.** The YAML in `api/` is the source of truth:
+   endpoints in `paths/`, models in `components/`, never mixed (no inline body
+   schemas in path files). `api/payloop.v1.yaml` is bundled from it and
+   committed. Controllers implement the contract and may not expose endpoints or
+   fields it lacks; an
    endpoint-coverage test keeps them in sync. The frontend calls the backend only
    through the generated client. Never edit generated code. See ADR-0006.
 9. **Schema changes are new DbUp scripts.** Never edit a merged script. No EF
