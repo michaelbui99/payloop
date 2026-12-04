@@ -1,7 +1,7 @@
 ---
 number: 6
 title: Design-first OpenAPI contract; split sources, one bundled artifact
-status: proposed
+status: accepted
 supersedes: [5]
 superseded_by:
 features: [project-scaffold]
@@ -29,7 +29,6 @@ We will author the OpenAPI 3.1 document by hand under `api/`, split by domain
 area:
 
 - `api/openapi.yaml` — root: info, servers, tags, security, `$ref`s to indexes.
-- `api/paths/_index.yaml` — maps each route to a path file.
 - `api/paths/<area>.yaml` — the path item for one area.
 - `api/components/schemas/_index.yaml` — maps each schema name to a schema file.
 - `api/components/schemas/<area>.yaml` — models for one area; shared models in
