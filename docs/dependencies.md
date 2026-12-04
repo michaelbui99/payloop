@@ -44,6 +44,9 @@ licence exception.
 | ng-openapi-gen      | Generated API client                      | MIT                | no             |
 | Vitest              | Frontend unit tests (Angular CLI default) | MIT                | no             |
 | Playwright          | End-to-end tests                          | Apache-2.0         | no             |
+| @fontsource/figtree | Self-hosted UI font (design system)   | MIT (font: OFL-1.1) | no            |
+| @fontsource-variable/fraunces | Self-hosted heading font (design system) | MIT (font: OFL-1.1) | no |
+| material-symbols    | Self-hosted Material Symbols Rounded icons | Apache-2.0    | no             |
 | angular-eslint, Prettier | Frontend lint and format             | MIT                | no             |
 | PostgreSQL 18       | Database                                  | PostgreSQL licence | no             |
 

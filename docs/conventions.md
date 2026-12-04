@@ -118,6 +118,10 @@ counterparties, amounts or account numbers; log ids and counts.
   `ChangeDetectionStrategy.OnPush`, built-in control flow (`@if`, `@for`),
   zoneless change detection. No NgModules, no `any`.
 - Typed reactive forms. Angular Material for UI; theming in one place.
+- UI follows `docs/design-system.md`: tokens only (`--mat-sys-*`, `--pl-*`), no
+  raw colours, font sizes, radii or shadows, no `::ng-deep` or `.mat-mdc-*`
+  overrides; amounts via `pl-money`; shared presentational components in
+  `src/app/shared/ui/` with the `pl-` prefix.
 - Structure: `core/`, `shared/`, `features/<feature-slug>/` (see ARCHITECTURE.md).
 - The backend is called **only** through the generated client in
   `src/app/api/generated/`. No hand-written `HttpClient` calls to our API and
@@ -128,7 +132,8 @@ counterparties, amounts or account numbers; log ids and counts.
   with `Intl.NumberFormat`.
 - Subscriptions: prefer signals / `toSignal` / `async` pipe; otherwise
   `takeUntilDestroyed`.
-- Accessibility: use Material's a11y features, label inputs, keyboard navigable.
+- Accessibility: WCAG 2.2 AA (see `docs/design-system.md` §11): Material's a11y
+  features, labelled inputs, keyboard navigable, visible focus, never colour alone.
 - Lint: angular-eslint + Prettier, zero warnings.
 
 ## Frontend tests

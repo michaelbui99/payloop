@@ -4,6 +4,7 @@
 | -------------------------- | ----------------------------------------------------------------- | ------------------- |
 | `../ARCHITECTURE.md`       | Components, boundaries, data flow, cross-cutting concerns         | Permanent, living   |
 | `domain.md`                | Glossary, entities, invariants, money/date rules                  | Permanent, living   |
+| `design-system.md`         | UI tokens (colour, type, spacing), components, patterns, voice    | Permanent, living   |
 | `conventions.md`           | Code style, layering, testing, naming, git rules                  | Permanent, living   |
 | `workflow.md`              | Spec -> approve -> implement -> review -> finish                  | Permanent           |
 | `features/`                | One living spec per feature, `_template.md`, `_progress-template.md`, index | Permanent, living |

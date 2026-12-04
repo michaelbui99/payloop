@@ -122,7 +122,9 @@ Add a Mermaid sequence diagram for multi-step flows.
 ## 7. UI
 
 Screens, loading/empty/error states, key interactions. Add a Mermaid diagram for
-navigation or state when it clarifies.
+navigation or state when it clarifies. Name the Material and `pl-*` components
+from `docs/design-system.md`; a new shared component or token is listed here and
+added to the design system in the same change.
 
 ## 8. Decisions
 

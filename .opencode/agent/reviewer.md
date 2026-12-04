@@ -28,7 +28,7 @@ that is a finding).
 
 ## Inputs
 `AGENTS.md`, `ARCHITECTURE.md`, `docs/domain.md`, `docs/conventions.md`,
-`docs/decisions/`, `docs/workflow.md`, the spec `docs/features/<slug>.md`, the
+`docs/design-system.md`, `docs/decisions/`, `docs/workflow.md`, the spec `docs/features/<slug>.md`, the
 code diff for the feature (`git diff` against the base branch, or the working
 tree), the spec diff since `approved_commit`
 (`git diff <approved_commit> -- docs/features/<slug>.md`), and
@@ -93,6 +93,9 @@ previous round's JSON in `.work/<slug>/reviews/` if any.
 - Loading, empty and error states handled; `ProblemDetails` surfaced.
 - Money kept in minor units, formatted for display only.
 - No subscription leaks; accessible labels and keyboard use.
+- Design system: the review checklist in `docs/design-system.md` §13 (tokens
+  only, no Material internals overridden, `pl-money`, light/dark, never colour
+  alone). New tokens or shared components are documented there.
 - Tests describe behaviour and reference requirement ids; lint passes.
 
 ## Process
