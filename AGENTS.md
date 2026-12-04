@@ -145,8 +145,7 @@ Layout and naming: `docs/conventions.md`, section API.
    endpoints in `paths/`, models in `components/`, never mixed (no inline body
    schemas in path files). `api/payloop.v1.yaml` is bundled from it and
    committed. Controllers implement the contract and may not expose endpoints or
-   fields it lacks; an
-   endpoint-coverage test keeps them in sync. The frontend calls the backend only
+   fields it lacks; an endpoint-coverage test keeps them in sync. The frontend calls the backend only
    through the generated client. Never edit generated code. See ADR-0006.
 9. **Schema changes are new DbUp scripts.** Never edit a merged script. No EF
    migrations. See ADR-0004.
@@ -169,11 +168,17 @@ Layout and naming: `docs/conventions.md`, section API.
 
 ## Agents (`.opencode/agent/`)
 
-| Agent         | Mode        | Purpose                                               | Can edit code  |
-| ------------- | ----------- | ----------------------------------------------------- | -------------- |
-| `spec-writer` | primary/sub | Interviews the human, drafts and refines feature docs | No (docs only) |
-| `implementer` | subagent    | Implements an approved feature doc                    | Yes            |
-| `reviewer`    | subagent    | Reviews the implementation; outputs JSON findings     | No (read-only) |
+| Agent         | Mode        | Model                             | Purpose                                               | Can edit code  |
+| ------------- | ----------- | --------------------------------- | ----------------------------------------------------- | -------------- |
+| `spec-writer` | primary/sub | session model (see below)         | Interviews the human, drafts and refines feature docs | No (docs only) |
+| `implementer` | subagent    | `opencode-go/deepseek-v4.1-flash` | Implements an approved feature doc                    | Yes            |
+| `reviewer`    | subagent    | `opencode-go/glm-5.3`             | Reviews the implementation; outputs JSON findings     | No (read-only) |
+
+Models are set in each agent's frontmatter, never in commands. The reviewer uses
+a different model family from the implementer on purpose; keep it that way.
+Spec work is normally done in Claude Code (Opus, on the owner's Claude
+subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
+`spec-writer` is the fallback and runs on whatever model the session uses.
 
 ## Commands (`.opencode/command/`)
 

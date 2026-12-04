@@ -45,7 +45,7 @@ implementing | in-code-review | done`.
 | Role         | Who      | Responsibilities                                                            |
 | ------------ | -------- | --------------------------------------------------------------------------- |
 | Human        | you      | Approves specs, resolves escalations, merges (squash)                       |
-| spec-writer  | agent    | Drafts and amends the spec, asks questions, adds diagrams                   |
+| spec-writer  | agent    | Drafts and amends the spec, asks questions, adds diagrams (usually in Claude Code, see `CLAUDE.md`) |
 | implementer  | subagent | Implements the approved spec, keeps `.work/<slug>/progress.md` current      |
 | reviewer     | subagent | Read-only review; emits JSON findings                                       |
 | orchestrator | primary  | Runs `/feature-loop` and `/finish`: calls the agents, saves review JSON, cleans up |

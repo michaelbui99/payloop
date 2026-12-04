@@ -1,7 +1,7 @@
 ---
 description: Implement (or resume implementing) an approved feature spec
 agent: implementer
-subtask: true
+subagent: true
 ---
 Implement the feature `$ARGUMENTS`.
 

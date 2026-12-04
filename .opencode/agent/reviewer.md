@@ -1,6 +1,7 @@
 ---
 description: Read-only code reviewer. Reviews an implementation against its feature spec and returns findings as JSON only.
 mode: subagent
+model: opencode-go/glm-5.3
 temperature: 0.1
 tools:
   write: false
