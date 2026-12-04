@@ -193,7 +193,7 @@ erDiagram
 
 ### `GET /api/v1/health`
 
-- operationId: `GetHealth`
+- operationId: `getHealth`
 - Purpose: liveness plus database reachability for the walking skeleton.
 - Key request/response fields: none in; `status` and `database` as string enums.
 - Errors (ProblemDetails): none expected; an unreachable database is a 503 with

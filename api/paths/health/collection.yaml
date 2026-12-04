@@ -1,0 +1,18 @@
+get:
+  operationId: getHealth
+  tags:
+    - health
+  summary: Liveness plus database reachability
+  responses:
+    "200":
+      description: API and database are reachable.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/health/HealthResponse.yaml
+    "503":
+      description: API is reachable, database is not.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/health/HealthResponse.yaml

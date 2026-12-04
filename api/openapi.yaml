@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: payloop API
+  version: "1"
+  description: Recurring payments derived from bank statements.
+servers:
+  - url: /api/v1
+security: []
+tags:
+  - name: health
+    description: Liveness and database reachability.
+paths:
+  /health:
+    $ref: ./paths/health/collection.yaml
+components:
+  schemas:
+    HealthResponse:
+      $ref: ./components/schemas/health/HealthResponse.yaml
+    ProblemDetails:
+      $ref: ./components/schemas/common/ProblemDetails.yaml
+    ValidationProblemDetails:
+      $ref: ./components/schemas/common/ValidationProblemDetails.yaml

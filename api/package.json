@@ -1,0 +1,12 @@
+{
+  "name": "payloop-api-contract",
+  "private": true,
+  "description": "Design-first OpenAPI source for payloop (ADR-0006).",
+  "scripts": {
+    "lint": "redocly lint openapi.yaml",
+    "bundle": "redocly bundle openapi.yaml -o payloop.v1.yaml"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.87.0"
+  }
+}
