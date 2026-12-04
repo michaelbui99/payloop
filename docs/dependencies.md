@@ -39,6 +39,7 @@ licence exception.
 | NSubstitute         | Test doubles                              | BSD-3-Clause       | no             |
 | Testcontainers      | Real PostgreSQL in integration tests      | MIT                | no             |
 | NetArchTest         | Architecture tests                        | MIT                | no             |
+| YamlDotNet          | Parses the bundled contract in the endpoint-coverage test | MIT | yes, 2026-12-04 |
 | Angular, Angular CLI | Frontend framework and tooling           | MIT                | no             |
 | Angular Material    | UI components                             | MIT                | no             |
 | ng-openapi-gen      | Generated API client from `api/payloop.v1.yaml` | MIT          | no             |

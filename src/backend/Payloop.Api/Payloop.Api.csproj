@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Payloop.Application\Payloop.Application.csproj" />
+    <ProjectReference Include="..\Payloop.Infrastructure\Payloop.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
