@@ -1,11 +1,11 @@
 ---
 slug: app-shell
 title: App shell - design-system foundation and responsive navigation
-status: awaiting-approval # idea | draft | awaiting-approval | approved | implementing | in-code-review | done
+status: approved  # idea | draft | awaiting-approval | approved | implementing | in-code-review | done
 tier: full             # light | full (see the note below)
 depends_on: [project-scaffold]
 adrs: []
-approved_on:           # YYYY-MM-DD, set by the human at approval
+approved_on: 2026-12-05           # YYYY-MM-DD, set by the human at approval
 approved_commit:       # SHA of the commit that set status: approved (recorded by the implementer)
 retired_ids: []        # requirement IDs that were removed and must never be reused
 ---
