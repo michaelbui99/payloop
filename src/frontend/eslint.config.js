@@ -30,7 +30,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'element',
-          prefix: 'app',
+          prefix: ['app', 'pl'],
           style: 'kebab-case',
         },
       ],

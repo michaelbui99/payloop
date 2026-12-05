@@ -2,10 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Payloop</title>
+    <title>payloop</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      // Apply a stored theme before Angular boots so the first paint matches (NFR-4).
+      (function () {
+        try {
+          var theme = localStorage.getItem('payloop.theme');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.classList.add('theme-' + theme);
+          }
+        } catch (e) {
+          // Storage unavailable: follow the system theme.
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

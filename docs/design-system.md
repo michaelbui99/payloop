@@ -1,7 +1,7 @@
 # Design system
 
 > Status: initial. Living document. Values in this file are the source of truth;
-> `src/frontend/src/styles/` implements them (created by `project-scaffold`).
+> `src/frontend/src/styles/` implements them (implemented by `app-shell`).
 > When the two disagree, one of them is a bug (fix in the same change).
 > Visual choices are not ADRs (`docs/decisions/README.md`); change them here.
 > Browsable visual reference (tokens, live component previews, logo):
@@ -138,7 +138,7 @@ Material: `typography: (brand-family: 'Fraunces Variable', plain-family: 'Figtre
 
 | Material role     | Family   | Size / line | Weight | payloop use                          |
 | ----------------- | -------- | ----------- | ------ | ------------------------------------ |
-| display-small     | Fraunces | 36 / 44     | 500    | Dashboard hero amount ("4.212 kr./md") |
+| display-small     | Fraunces | 36 / 44     | 500    | Dashboard hero amount ("4.212 kr./mo") |
 | headline-medium   | Fraunces | 28 / 36     | 500    | Page titles                          |
 | headline-small    | Fraunces | 24 / 32     | 500    | Section titles, dialog titles        |
 | title-medium      | Figtree  | 16 / 24     | 600    | Card titles, merchant names          |
@@ -179,6 +179,10 @@ shadows only:
 - `--pl-elevation-2`: `0 4px 12px rgb(43 36 32 / 10%), 0 2px 4px rgb(43 36 32 / 6%)` (menus, dialogs)
 
 In dark mode shadows are replaced by a lighter surface (`surface-container`).
+
+**Skeleton highlight:** `--pl-shimmer`
+`light-dark(rgb(255 255 255 / 35%), rgb(255 255 255 / 6%))`, the moving
+highlight over `pl-skeleton` blocks.
 
 **Layout** (Material 3 window classes):
 
@@ -239,7 +243,7 @@ outputs, no services), and have a Vitest spec.
 
 | Component              | Purpose                                                                 | Key rules |
 | ---------------------- | ----------------------------------------------------------------------- | --------- |
-| `pl-money`             | Display a `{ amountMinor, currency }`                                   | `Intl.NumberFormat(locale, { style: 'currency', currency })` with the currency's minor digits; `.pl-num`; never coloured by sign; optional `per` input ("/md", "/yr") |
+| `pl-money`             | Display a `{ amountMinor, currency }`                                   | `Intl.NumberFormat(locale, { style: 'currency', currency })` with the currency's minor digits; `.pl-num`; never coloured by sign; optional `per` input ("/mo", "/yr") |
 | `pl-cadence`           | "Monthly", "Every 3 months", "Yearly", "Irregular"                      | Optional normalized monthly equivalent in secondary text |
 | `pl-merchant-avatar`   | 40 px circle with 1–2 initials                                          | Background `--pl-cat-n` at 18 % on surface, initials in `on-surface`; never fetched logos |
 | `pl-category-chip`     | Colour dot + category name                                              | Dot is `--pl-cat-n`; label `on-surface`; `label-small` |
@@ -305,16 +309,25 @@ as words ("Likely", "Needs review"), not percentages.
 
 ## 12. Implementation (frontend)
 
-Set up by `project-scaffold`:
+Implemented by `app-shell` (the `project-scaffold` stub only
+had a bare `styles.scss`):
 
 ```
 src/frontend/src/styles/
+  _fonts.scss         self-hosted Fraunces Latin subset (Figtree via @fontsource)
   _tokens.scss        --pl-* tokens (light-dark() values from this doc)
   _theme.scss         mat.theme(...) + mat.theme-overrides(...) + component overrides
   _utilities.scss     .pl-num, focus ring, visually-hidden
-  styles.scss         imports fonts, the three files above
+  styles.scss         imports fonts, the files above
 src/app/shared/ui/    pl-* components
 ```
+
+Material controls get the 2 px `primary` focus ring from
+`mat.strong-focus-indicators(...)` (enabled in `_theme.scss`); every other
+focusable element uses the global `:focus-visible` rule in `_utilities.scss`.
+Both satisfy §11. Text and icon buttons and menu items hug the control box;
+filled, tonal, raised and outlined buttons get the ring outside the box with a
+2 px gap.
 
 Sketch of `_theme.scss` (Angular Material 3 theming API):
 
@@ -351,3 +364,21 @@ html.theme-dark  { color-scheme: dark; }
 - Works in light and dark, at compact and expanded widths.
 - Keyboard: every action reachable, focus visible, dialogs trap and restore focus.
 - Copy follows §10 (sentence case, verbs on buttons, no judgement).
+
+## 14. Logo
+
+The mark is a terracotta ring with an amber disc riding on it: a payment coming
+round again. Two SVG files, in `src/frontend/public/` (`payloop-mark.svg` for
+light surfaces, `payloop-mark-dark.svg` for dark):
+
+```svg
+<!-- payloop-mark.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="payloop mark"><circle cx="30" cy="34" r="20" fill="none" stroke="#C4532B" stroke-width="9"/><circle cx="46" cy="16" r="9" fill="#E0A23B"/></svg>
+<!-- payloop-mark-dark.svg: stroke #FF9C72, fill #F2BE5C, otherwise identical -->
+```
+
+- The wordmark is "payloop" in lowercase, Fraunces 500, `on-surface`, set as
+  live text to the right of the mark (no wordmark file).
+- Minimum size 16 px; clear space is half the mark's width.
+- Don't recolour, outline or animate it. Use the dark mark on dark surfaces.
+- The logo files are the one place raw hex is allowed (they are assets, not CSS).

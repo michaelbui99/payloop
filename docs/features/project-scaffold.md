@@ -34,7 +34,8 @@ through the generated client.
 - The `api/` contract source, Redocly lint and bundle, and the endpoint-coverage
   test.
 - `GET /api/v1/health` end to end, plus the generated client.
-- Angular workspace with a minimal health screen.
+- Angular workspace with a minimal health screen (later moved to Settings >
+  System status by `app-shell`, AC-11).
 - `compose.yaml` for PostgreSQL 18 and a committed `.env.example`.
 
 ### Out of scope
@@ -110,7 +111,8 @@ Acceptance criteria:
   503 with `{ status: "degraded", database: "down" }` within three seconds.
 - **AC-9** *(unit)*: Given the health screen, when the API returns ok, degraded
   or an error, then the screen renders the matching state through the generated
-  client, with a retry action for the degraded and error states.
+  client, with a retry action for the degraded and error states. The screen now
+  lives in Settings > System status; `app-shell` AC-11 specifies it.
 - **AC-10** *(integration)*: Given the workspace, when `npm run lint`,
   `npm test -- --no-watch` and `npm run build` run in `src/frontend`, then all
   pass, and `start`, `build` and `test` regenerate the client first.
@@ -132,7 +134,7 @@ Acceptance criteria:
 | NFR-3 | Security and privacy | No secrets or real data committed; a failed probe logs no connection string | all | review |
 | NFR-4 | Tenant isolation | Every tenant-owned table has `tenant_id`; filter and stamping live in `PayloopDbContext` | US-2 | AC-4, review |
 | NFR-5 | Observability | Structured log on probe failure and on unhandled exceptions; no sensitive values | US-4 | review |
-| NFR-6 | Accessibility | Health status is announced via `aria-live`; the retry control is labeled | US-4 | AC-9 |
+| NFR-6 | Accessibility | Health status is announced as a status region (`role="status"`/`role="alert"`); the retry control is labeled | US-4 | app-shell AC-11 |
 | NFR-7 | Compatibility | SDK pinned in `global.json`; Node 22 LTS; PostgreSQL 18; Angular stable version recorded in `package.json` | all | review |
 | NFR-8 | Reproducibility | Lockfiles for both npm roots committed; `npm ci` works in `api/` and `src/frontend/` | US-3, US-4 | AC-5, AC-10 |
 
@@ -224,9 +226,11 @@ sequenceDiagram
 
 ## 7. UI
 
-One route (`/`) with a Material card showing the health status: loading spinner,
-ok, degraded, or error with the message from the `ProblemDetails` interceptor. A
-labeled retry button appears for degraded and error. No navigation yet.
+The health UI is Settings > System status (`app-shell` AC-11), not `/`: a
+skeleton while loading, ok, or a degraded/error `pl-banner` with the message from
+the `ProblemDetails` interceptor and a labeled retry button. This section
+describes the screen `project-scaffold` shipped; the shell and Settings page are
+specified in `docs/features/app-shell.md`.
 
 ```mermaid
 stateDiagram-v2

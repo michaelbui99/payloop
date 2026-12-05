@@ -1,0 +1,66 @@
+@use '@angular/material' as mat;
+
+// Material system tokens. Exact design-system values override the generated
+// palette (§3.1, §5); `light-dark()` keeps light and dark in one set of tokens.
+html {
+  color-scheme: light dark;
+
+  // Visible 2 px primary ring on Material controls (NFR-1). Non-Material
+  // elements get theirs from the global :focus-visible rule.
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--mat-sys-primary),
+      border-width: 2px,
+    )
+  );
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$orange-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        brand-family: 'Fraunces Variable',
+        plain-family: 'Figtree',
+        regular-weight: 400,
+        medium-weight: 600,
+        bold-weight: 600,
+      ),
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      background: light-dark(#fbf7f2, #1a1512),
+      surface: light-dark(#ffffff, #241e1a),
+      surface-container: light-dark(#f4ece2, #302822),
+      on-surface: light-dark(#2b2420, #f2eae2),
+      on-surface-variant: light-dark(#685c53, #bfb2a7),
+      outline: light-dark(#8c7d71, #a3968b),
+      outline-variant: light-dark(#e6dbce, #463c35),
+      primary: light-dark(#b8481f, #ff9c72),
+      on-primary: light-dark(#ffffff, #4a1500),
+      primary-container: light-dark(#ffe1d3, #7a2e10),
+      on-primary-container: light-dark(#5a1e07, #ffdbcb),
+      secondary: light-dark(#8a5a00, #f2be5c),
+      secondary-container: light-dark(#fbe3b5, #5e4000),
+      on-secondary-container: light-dark(#3d2700, #ffe3ae),
+      error: light-dark(#b3261e, #ffb4ab),
+      error-container: light-dark(#fadad5, #690005),
+      display-small: 500 2.25rem / 2.75rem 'Fraunces Variable',
+      headline-medium: 500 1.75rem / 2.25rem 'Fraunces Variable',
+      headline-small: 500 1.5rem / 2rem 'Fraunces Variable',
+      corner-extra-large: 24px,
+    )
+  );
+}
+
+html.theme-light {
+  color-scheme: light;
+}
+
+html.theme-dark {
+  color-scheme: dark;
+}

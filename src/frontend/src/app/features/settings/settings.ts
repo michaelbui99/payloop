@@ -6,24 +6,24 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Api } from '../../api/generated/api';
 import { getHealth } from '../../api/generated/functions';
 import { ApiError } from '../../core/api-error.interceptor';
+import { PlBanner } from '../../shared/ui/banner';
+import { PlSkeleton } from '../../shared/ui/skeleton';
 
-export type HealthView =
+type HealthView =
   { kind: 'loading' } | { kind: 'ok' } | { kind: 'degraded' } | { kind: 'error'; message: string };
 
+/** Settings, with the system status moved here from the old health screen (AC-11). */
 @Component({
-  selector: 'app-health',
-  imports: [MatButtonModule, MatCardModule, MatProgressSpinnerModule],
-  templateUrl: './health.html',
-  styleUrl: './health.scss',
+  selector: 'app-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PlBanner, PlSkeleton],
+  templateUrl: './settings.html',
+  styleUrl: './settings.scss',
 })
-export class HealthScreen implements OnInit {
+export class SettingsPage implements OnInit {
   private readonly api = inject(Api);
 
   protected readonly view = signal<HealthView>({ kind: 'loading' });
@@ -31,11 +31,6 @@ export class HealthScreen implements OnInit {
   protected readonly errorMessage = computed(() => {
     const view = this.view();
     return view.kind === 'error' ? view.message : '';
-  });
-
-  protected readonly canRetry = computed(() => {
-    const kind = this.view().kind;
-    return kind === 'degraded' || kind === 'error';
   });
 
   public ngOnInit(): void {

@@ -24,6 +24,9 @@
     "@angular/material": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
+    "material-symbols": "^0.50.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
