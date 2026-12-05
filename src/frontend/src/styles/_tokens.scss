@@ -1,0 +1,53 @@
+// payloop extension tokens (design-system §3.2, §3.3, §5, §6).
+// Material system tokens (--mat-sys-*) are emitted by _theme.scss.
+:root {
+  // Status
+  --pl-success: light-dark(#2f6b48, #8dd3a6);
+  --pl-success-container: light-dark(#d8eedd, #1e4a31);
+  --pl-warning: light-dark(#8f5a00, #f2be5c);
+  --pl-warning-container: light-dark(#fbe7c2, #4f3500);
+  --pl-info: light-dark(#2f6280, #94ccee);
+  --pl-info-container: light-dark(#d6e9f5, #163f57);
+
+  // Category palette
+  --pl-cat-1: light-dark(#c4532b, #ff9c72);
+  --pl-cat-2: light-dark(#b07a12, #edc060);
+  --pl-cat-3: light-dark(#4f7f4f, #9dcb8f);
+  --pl-cat-4: light-dark(#2f7a78, #7fd0c9);
+  --pl-cat-5: light-dark(#3e6ba8, #9cbcf0);
+  --pl-cat-6: light-dark(#7b5aa6, #c8aaf0);
+  --pl-cat-7: light-dark(#b04a78, #f2a0c6);
+  --pl-cat-8: light-dark(#6f6a2e, #d2cb86);
+
+  // Spacing (4 px base)
+  --pl-space-1: 4px;
+  --pl-space-2: 8px;
+  --pl-space-3: 12px;
+  --pl-space-4: 16px;
+  --pl-space-5: 24px;
+  --pl-space-6: 32px;
+  --pl-space-7: 48px;
+  --pl-space-8: 64px;
+
+  // Elevation
+  --pl-elevation-1: 0 1px 2px rgb(43 36 32 / 6%), 0 1px 3px rgb(43 36 32 / 8%);
+  --pl-elevation-2: 0 4px 12px rgb(43 36 32 / 10%), 0 2px 4px rgb(43 36 32 / 6%);
+
+  // Motion
+  --pl-motion-short: 150ms;
+  --pl-motion-medium: 250ms;
+  --pl-motion-long: 400ms;
+  --pl-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --pl-ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  // Skeleton shimmer highlight
+  --pl-shimmer: light-dark(rgb(255 255 255 / 35%), rgb(255 255 255 / 6%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pl-motion-short: 0ms;
+    --pl-motion-medium: 0ms;
+    --pl-motion-long: 0ms;
+  }
+}

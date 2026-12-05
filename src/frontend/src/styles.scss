@@ -1,3 +1,8 @@
+@use './styles/fonts';
+@use './styles/tokens';
+@use './styles/theme';
+@use './styles/utilities';
+
 html,
 body {
   height: 100%;
@@ -5,6 +10,22 @@ body {
 }
 
 body {
-  background: #f7f7f7;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+.page-title {
+  font: var(--mat-sys-headline-medium);
+  margin-bottom: var(--pl-space-4);
+}
+
+.page-title:focus {
+  outline: none;
 }
