@@ -1,7 +1,7 @@
 # Design system
 
 > Status: initial. Living document. Values in this file are the source of truth;
-> `src/frontend/src/styles/` implements them (created by `project-scaffold`).
+> `src/frontend/src/styles/` implements them (implemented by `app-shell`).
 > When the two disagree, one of them is a bug (fix in the same change).
 > Visual choices are not ADRs (`docs/decisions/README.md`); change them here.
 > Browsable visual reference (tokens, live component previews, logo):
@@ -325,8 +325,9 @@ src/app/shared/ui/    pl-* components
 Material controls get the 2 px `primary` focus ring from
 `mat.strong-focus-indicators(...)` (enabled in `_theme.scss`); every other
 focusable element uses the global `:focus-visible` rule in `_utilities.scss`.
-Both satisfy §11; the Material ring hugs the control box instead of offsetting
-by 2 px.
+Both satisfy §11. Text and icon buttons and menu items hug the control box;
+filled, tonal, raised and outlined buttons get the ring outside the box with a
+2 px gap.
 
 Sketch of `_theme.scss` (Angular Material 3 theming API):
 

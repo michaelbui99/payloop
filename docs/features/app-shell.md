@@ -1,7 +1,7 @@
 ---
 slug: app-shell
 title: App shell - design-system foundation and responsive navigation
-status: in-code-review  # idea | draft | awaiting-approval | approved | implementing | in-code-review | done
+status: done  # idea | draft | awaiting-approval | approved | implementing | in-code-review | done
 tier: full             # light | full (see the note below)
 depends_on: [project-scaffold]
 adrs: []
@@ -145,7 +145,8 @@ injected services and a Vitest spec covering the listed behaviour.
   (`on-surface-variant`).
 - **FR-2** *(unit)*: `pl-merchant-avatar` takes `name` and an optional
   `categoryIndex` (1–8) and renders a 40 px circle with initials (BR-3) in
-  `on-surface` over `--pl-cat-n` at 18 % (outline colour when no index); it is
+  `on-surface` over `--pl-cat-n` at 18 % (the outline colour at the same 18 %
+  tint when no index); it is
   decorative (`aria-hidden="true"`) because the name is always shown next to it.
 - **FR-3** *(unit)*: `pl-category-chip` takes `label` and an optional
   `categoryIndex` (1–8; values outside wrap per BR-4) and renders a colour dot
@@ -169,8 +170,8 @@ injected services and a Vitest spec covering the listed behaviour.
   implements every colour role in design-system §3, the typography families and
   roles in §4, the spacing, shape and elevation tokens in §5, the motion tokens
   in §6 and the utilities in §12; Material's prebuilt Roboto and grey background
-  are gone. A Vitest spec asserts the `--pl-*` token names exist in the compiled
-  global stylesheet.
+  are gone. A Vitest spec asserts the `--pl-*` token names exist in the styles
+  source files.
 
 ### 3.2 Non-functional
 
