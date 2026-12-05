@@ -37,6 +37,12 @@ tree), the spec diff since `approved_commit`
 `.work/<slug>/progress.md` (implementer's log and finding disputes) plus the
 previous round's JSON in `.work/<slug>/reviews/` if any.
 
+The implementer may be the human, an agent, or both (`docs/workflow.md`,
+"Implementing by hand"). Review the branch the same way whoever wrote it. A
+human's `progress.md` may be brief; a thin log is not a finding, but missing
+bookkeeping the review depends on (no `approved_commit`, status not
+`in-code-review`) is a `minor` finding.
+
 ## What to review
 - **spec-conformance:** every AC, FR, NFR and BR in the spec: met / partial /
   unmet / untested. NFRs need real verification (a test, a measurement or a

@@ -112,7 +112,14 @@ npm start
 
 # E2E (cd tests/e2e)
 npm ci && npx playwright test
+
+# Once per clone: commit-message hook (Conventional Commits)
+git config core.hooksPath .githooks
 ```
+
+CI (`.github/workflows/ci.yml`) runs the same checks on every PR. The human may
+also implement by hand; see `docs/workflow.md`, "Implementing by hand" and
+"Changes without a spec".
 
 After **any** API change: edit endpoints in `api/paths/<area>/` and models in
 `api/components/`, register new files in `api/openapi.yaml`, run

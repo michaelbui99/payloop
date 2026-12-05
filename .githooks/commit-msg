@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Validate commit messages against payloop's Conventional Commits rules.
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+
+msg_file="$1"
+repo_root="$(git rev-parse --show-toplevel)"
+checker="$repo_root/.opencode/skills/conventional-commits/scripts/check-commit-msg.sh"
+
+# Drop comment lines and everything below the scissors line (git commit -v).
+cleaned="$(sed -e '/^# -\{24\} >8 -\{24\}$/,$d' -e '/^#/d' "$msg_file")"
+header="$(printf '%s\n' "$cleaned" | sed -n '1p')"
+
+# Messages git writes itself, and autosquash markers, are not checked.
+case "$header" in
+  "Merge "*|"Revert \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+
+printf '%s\n' "$cleaned" | bash "$checker" - >/dev/null
