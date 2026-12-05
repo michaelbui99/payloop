@@ -142,7 +142,9 @@ injected services and a Vitest spec covering the listed behaviour.
   arithmetic on the minor value); locale is the browser locale; output has
   `.pl-num`; a negative `amountMinor` is shown as its absolute value (BR-2); an
   optional `per` input (`month` | `year`) appends a muted "/mo" or "/yr"
-  (`on-surface-variant`).
+  (`on-surface-variant`). An invalid currency code (e.g. from a malformed
+  statement) falls back to a plain number plus the raw code instead of failing
+  the render.
 - **FR-2** *(unit)*: `pl-merchant-avatar` takes `name` and an optional
   `categoryIndex` (1–8) and renders a 40 px circle with initials (BR-3) in
   `on-surface` over `--pl-cat-n` at 18 % (the outline colour at the same 18 %

@@ -29,18 +29,24 @@ export class PlMoney {
 
   protected readonly formatted = computed(() => {
     const currency = this.currency();
-    const digits = this.fractionDigits(currency);
-    const padded = String(Math.abs(Math.trunc(this.amountMinor()))).padStart(digits + 1, '0');
-    const major = padded.slice(0, padded.length - digits);
-    const minor = padded.slice(-digits);
-    const value = digits > 0 ? Number(`${major}.${minor}`) : Number(major);
-
-    return new Intl.NumberFormat(undefined, {
-      style: 'currency',
-      currency,
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits,
-    }).format(value);
+    try {
+      const digits = this.fractionDigits(currency);
+      const value = Number(this.decimalString(this.amountMinor(), digits));
+      return new Intl.NumberFormat(undefined, {
+        style: 'currency',
+        currency,
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      }).format(value);
+    } catch {
+      // An invalid ISO 4217 code (from a malformed statement) must not break the view.
+      const value = Number(this.decimalString(this.amountMinor(), 2));
+      const number = new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(value);
+      return `${number} ${currency}`.trim();
+    }
   });
 
   protected readonly periodLabel = computed(() => {
@@ -53,5 +59,13 @@ export class PlMoney {
       new Intl.NumberFormat(undefined, { style: 'currency', currency }).resolvedOptions()
         .maximumFractionDigits ?? 2
     );
+  }
+
+  /** Integer minor units -> decimal string, without floating point. */
+  private decimalString(amountMinor: number, digits: number): string {
+    const padded = String(Math.abs(Math.trunc(amountMinor))).padStart(digits + 1, '0');
+    const major = padded.slice(0, padded.length - digits);
+    const minor = padded.slice(-digits);
+    return digits > 0 ? `${major}.${minor}` : major;
   }
 }

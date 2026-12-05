@@ -47,6 +47,20 @@ describe('PlMoney', () => {
     expect(fixture.nativeElement.textContent).toContain(expected(4800, 'JPY'));
   });
 
+  it('falls back to a plain number and the raw code for an invalid currency', async () => {
+    // Arrange / Act
+    const fixture = await render(12900, 'EURO');
+
+    // Assert
+    expect(fixture.nativeElement.textContent).toContain('EURO');
+    expect(fixture.nativeElement.textContent).toContain(
+      new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(129),
+    );
+  });
+
   it('appends a muted /mo or /yr for recurring amounts', async () => {
     // Arrange / Act
     const monthly = await render(9900, 'EUR', 'month');
