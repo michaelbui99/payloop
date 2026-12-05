@@ -8,7 +8,7 @@ namespace Payloop.Api.Controllers;
 [Route("api/v1/health")]
 public sealed class HealthController(IHealthService healthService) : ControllerBase
 {
-    [HttpGet(Name = "GetHealth")]
+    [HttpGet(Name = "getHealth")]
     [ProducesResponseType<HealthResponseContract>(StatusCodes.Status200OK)]
     [ProducesResponseType<HealthResponseContract>(StatusCodes.Status503ServiceUnavailable)]
     public async Task<IActionResult> GetHealth(CancellationToken cancellationToken)
