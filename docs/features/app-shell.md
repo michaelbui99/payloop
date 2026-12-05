@@ -229,6 +229,10 @@ flowchart TD
 - Rail and drawer sit on `surface-container`; content on `background`, max
   width 1200 px, centred, page padding `--pl-space-5` (`--pl-space-4` on
   compact). Bottom bar and top bar on `surface-container`.
+- The shell fills the viewport (`100dvh`): top bar and bottom bar stay visible
+  and the page content scrolls inside `<main>`, including the bottom safe-area
+  inset. One shared `<router-outlet>` serves every window class, so crossing a
+  breakpoint keeps the routed page alive (no reload, no lost form state).
 - Selected destination: `primary-container` indicator, icon fill 1
   (design-system §7), label in `on-surface`.
 - The theme menu is an icon button (`aria-label="Theme"`, icon `contrast`) that

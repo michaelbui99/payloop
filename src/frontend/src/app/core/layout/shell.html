@@ -17,24 +17,35 @@
   }
 </mat-menu>
 
-@switch (windowClass()) {
-  @case ('compact') {
-    <div class="shell compact">
-      <header class="top-bar">
-        <a routerLink="/dashboard" class="brand" aria-label="payloop home">
-          <img [src]="markSrc()" alt="" width="32" height="32" />
+<div
+  class="shell"
+  [class.compact]="windowClass() === 'compact'"
+  [class.side]="windowClass() !== 'compact'"
+>
+  @if (windowClass() === 'compact') {
+    <header class="top-bar">
+      <a routerLink="/dashboard" class="brand" aria-label="payloop home">
+        <img [src]="markSrc()" alt="" width="32" height="32" />
+        <span class="wordmark">payloop</span>
+      </a>
+      <button matIconButton type="button" aria-label="Theme" [matMenuTriggerFor]="themeMenu">
+        <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
+      </button>
+    </header>
+  } @else {
+    <aside class="side-nav" [class.drawer]="windowClass() === 'large'">
+      <a
+        routerLink="/dashboard"
+        class="brand logo"
+        [attr.aria-label]="windowClass() === 'large' ? null : 'payloop'"
+      >
+        <img [src]="markSrc()" alt="" width="32" height="32" />
+        @if (windowClass() === 'large') {
           <span class="wordmark">payloop</span>
-        </a>
-        <button matIconButton type="button" aria-label="Theme" [matMenuTriggerFor]="themeMenu">
-          <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
-        </button>
-      </header>
+        }
+      </a>
 
-      <main id="main-content" tabindex="-1">
-        <div class="content"><router-outlet /></div>
-      </main>
-
-      <nav class="bottom-nav" aria-label="Main">
+      <nav class="nav-list" aria-label="Main">
         @for (destination of destinations; track destination.path) {
           <a
             class="nav-item"
@@ -47,46 +58,30 @@
           </a>
         }
       </nav>
-    </div>
+
+      <button matIconButton type="button" aria-label="Theme" [matMenuTriggerFor]="themeMenu">
+        <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
+      </button>
+    </aside>
   }
-  @default {
-    <div class="shell side">
-      <aside class="side-nav" [class.drawer]="windowClass() === 'large'">
+
+  <main id="main-content" tabindex="-1">
+    <div class="content"><router-outlet /></div>
+  </main>
+
+  @if (windowClass() === 'compact') {
+    <nav class="bottom-nav" aria-label="Main">
+      @for (destination of destinations; track destination.path) {
         <a
-          routerLink="/dashboard"
-          class="brand logo"
-          [attr.aria-label]="windowClass() === 'large' ? null : 'payloop'"
+          class="nav-item"
+          [routerLink]="destination.path"
+          routerLinkActive="selected"
+          ariaCurrentWhenActive="page"
         >
-          <img [src]="markSrc()" alt="" width="32" height="32" />
-          @if (windowClass() === 'large') {
-            <span class="wordmark">payloop</span>
-          }
+          <span class="material-symbols-rounded" aria-hidden="true">{{ destination.icon }}</span>
+          <span class="label">{{ destination.label }}</span>
         </a>
-
-        <nav class="nav-list" aria-label="Main">
-          @for (destination of destinations; track destination.path) {
-            <a
-              class="nav-item"
-              [routerLink]="destination.path"
-              routerLinkActive="selected"
-              ariaCurrentWhenActive="page"
-            >
-              <span class="material-symbols-rounded" aria-hidden="true">{{
-                destination.icon
-              }}</span>
-              <span class="label">{{ destination.label }}</span>
-            </a>
-          }
-        </nav>
-
-        <button matIconButton type="button" aria-label="Theme" [matMenuTriggerFor]="themeMenu">
-          <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
-        </button>
-      </aside>
-
-      <main id="main-content" tabindex="-1">
-        <div class="content"><router-outlet /></div>
-      </main>
-    </div>
+      }
+    </nav>
   }
-}
+</div>

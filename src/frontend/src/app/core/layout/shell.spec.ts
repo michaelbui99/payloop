@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { provideRouter, Router, TitleStrategy } from '@angular/router';
-import { of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { routes } from '../../app.routes';
 import { PayloopTitleStrategy } from '../title/payloop-title-strategy';
 import { Shell } from './shell';
@@ -174,6 +174,39 @@ describe('Shell', () => {
 
     // Assert
     expect(document.activeElement?.id).toBe('main-content');
+  });
+
+  it('keeps the routed page alive when the window class changes (AC-1, AC-3)', async () => {
+    // Arrange
+    const state = new BehaviorSubject<{
+      matches: boolean;
+      breakpoints: Record<string, boolean>;
+    }>({ matches: true, breakpoints: { [COMPACT_QUERY]: true } });
+    TestBed.configureTestingModule({
+      imports: [Shell],
+      providers: [
+        provideRouter(routes),
+        { provide: TitleStrategy, useClass: PayloopTitleStrategy },
+        { provide: BreakpointObserver, useValue: { observe: () => state } },
+      ],
+    });
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(Shell);
+    fixture.detectChanges();
+    await router.navigateByUrl('/settings');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement.querySelector('app-settings');
+    expect(page).not.toBeNull();
+
+    // Act
+    state.next({ matches: true, breakpoints: { [MEDIUM_QUERY]: true } });
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    // Assert
+    expect(fixture.nativeElement.querySelector('app-settings')).toBe(page);
+    expect(fixture.nativeElement.querySelector('.bottom-nav')).toBeNull();
   });
 
   it('marks System in the theme menu and switches to a picked theme (AC-8, AC-9)', async () => {
