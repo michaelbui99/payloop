@@ -6,7 +6,7 @@ tier: full             # light | full (see the note below)
 depends_on: [project-scaffold]
 adrs: []
 approved_on: 2026-12-05           # YYYY-MM-DD, set by the human at approval
-approved_commit:       # SHA of the commit that set status: approved (recorded by the implementer)
+approved_commit: 1979df0  # SHA of the commit that set status: approved (recorded by the implementer)
 retired_ids: []        # requirement IDs that were removed and must never be reused
 ---
 
