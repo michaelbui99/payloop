@@ -1,7 +1,7 @@
 ---
 slug: app-shell
 title: App shell - design-system foundation and responsive navigation
-status: approved  # idea | draft | awaiting-approval | approved | implementing | in-code-review | done
+status: implementing  # idea | draft | awaiting-approval | approved | implementing | in-code-review | done
 tier: full             # light | full (see the note below)
 depends_on: [project-scaffold]
 adrs: []
