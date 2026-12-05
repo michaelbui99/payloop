@@ -1,7 +1,7 @@
 ---
 description: Review the implementation of a feature once (JSON output)
 agent: reviewer
-subtask: true
+subagent: true
 ---
 Review the implementation of feature `$ARGUMENTS`.
 

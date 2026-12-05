@@ -44,11 +44,11 @@ implementing | in-code-review | done`.
 
 | Role         | Who      | Responsibilities                                                            |
 | ------------ | -------- | --------------------------------------------------------------------------- |
-| Human        | you      | Approves specs, resolves escalations, merges (squash)                       |
-| spec-writer  | agent    | Drafts and amends the spec, asks questions, adds diagrams                   |
+| Human        | you      | Approves specs, resolves escalations, reviews and squash-merges PRs         |
+| spec-writer  | agent    | Drafts and amends the spec, asks questions, adds diagrams (usually in Claude Code, see `CLAUDE.md`) |
 | implementer  | subagent | Implements the approved spec, keeps `.work/<slug>/progress.md` current      |
 | reviewer     | subagent | Read-only review; emits JSON findings                                       |
-| orchestrator | primary  | Runs `/feature-loop` and `/finish`: calls the agents, saves review JSON, cleans up |
+| orchestrator | primary  | Runs `/feature-loop` and `/finish`: calls the agents, saves review JSON, cleans up, opens the PR |
 
 ## Steps
 
@@ -115,7 +115,8 @@ Precondition: the latest review round has `verdict: "approve"`.
      the human; do not just write it);
    - deviations from the spec are written into the spec (via the approval flow if
      they change behaviour);
-   - spec sections 1-8 are verified against the code and the committed OpenAPI;
+   - spec sections 1-8 are verified against the code and the committed OpenAPI
+     bundle;
    - `docs/domain.md` and `ARCHITECTURE.md` are updated;
    - new conventions go into `docs/conventions.md`.
 2. **Report.** Tell the human any remaining `minor` and `nit` findings. They
@@ -123,8 +124,12 @@ Precondition: the latest review round has `verdict: "approve"`.
 3. Set `status: done`; update `docs/features/README.md`.
 4. Delete `.work/<slug>/` (`git rm -r`) and commit:
    `chore(<slug>): fold back and clean up work state`.
-5. Merge with **squash**; the PR title (the commit that lands on main) follows the
-   `conventional-commits` skill. CI fails if anything but `.work/README.md` remains.
+5. **Open the PR.** The orchestrator uses the `pull-request` skill: it checks
+   readiness, pushes `feat/<slug>` (the only push an agent makes) and opens the PR
+   against `main` with a Conventional Commits title and the standard body.
+6. **Merge (human).** Review the PR and merge with **squash**, using the body's
+   "Squash commit message" block. The PR title is the commit that lands on main.
+   CI fails if anything but `.work/README.md` remains.
 
 ## Severity
 

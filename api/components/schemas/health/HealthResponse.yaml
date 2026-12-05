@@ -1,0 +1,17 @@
+type: object
+description: Health of the walking skeleton.
+required:
+  - status
+  - database
+properties:
+  status:
+    type: string
+    enum:
+      - ok
+      - degraded
+  database:
+    type: string
+    enum:
+      - ok
+      - down
+additionalProperties: false

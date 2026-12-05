@@ -55,27 +55,110 @@ Validation and errors:
 - Not-found and conflicts throw `NotFoundException` / `ConflictException`.
 - One middleware maps these to RFC 9457 `ProblemDetails`. Controllers do not
   catch exceptions to shape responses.
+- `ValidationException` / `NotFoundException` / `ConflictException` messages become
+  `ProblemDetails.detail` and must be safe to display: ids and field names only,
+  never bank values (merchant names, descriptions, amounts).
 
 Logging: `ILogger` with message templates. Never log transaction descriptions,
 counterparties, amounts or account numbers; log ids and counts.
 
-## API (controllers + OpenAPI)
+## API (OpenAPI contract + controllers)
 
+### Contract source
+
+The contract is OpenAPI 3.1, authored by hand under `api/` in three layers
+(ADR-0006). Endpoints and models never mix.
+
+```
+api/
+  openapi.yaml                       root: info, servers, tags, security, registry
+  paths/<area>/<file>.yaml           endpoints: one path item per file
+  components/schemas/<area>/<Name>.yaml
+  components/parameters/<Name>.yaml
+  components/responses/<Name>.yaml
+  components/requestBodies/<Name>.yaml   (only if a body is reused)
+  payloop.v1.yaml                    bundled output, committed, never hand-edited
+```
+
+**Root (`api/openapi.yaml`)**
+
+- Lists every path, mapped to its path file, and every component, mapped to its
+  file. Nothing else defines paths or component names.
+- Paths are listed grouped by area, in route order; components grouped by kind,
+  then area.
+
+**Paths (`api/paths/<area>/`)**
+
+- `<area>` is the first route segment after `/api/v1` (kebab-case plural:
+  `subscriptions`, `bank-profiles`).
+- One path item per file. File names: `collection.yaml` for the area root,
+  `item.yaml` for `/{id}`, then the remaining static segments appended with dots:
+
+  | Route                              | File                                      |
+  | ---------------------------------- | ----------------------------------------- |
+  | `/subscriptions`                   | `paths/subscriptions/collection.yaml`     |
+  | `/subscriptions/{id}`              | `paths/subscriptions/item.yaml`           |
+  | `/statements/{id}/transactions`    | `paths/statements/item.transactions.yaml` |
+  | `/bank-profiles/defaults`          | `paths/bank-profiles/collection.defaults.yaml` |
+
+  A further path parameter adds another `item`
+  (`/a/{id}/b/{bId}` -> `a/item.b.item.yaml`).
+- A path file holds operations, parameters and responses only. Every request and
+  response body is a `$ref` to a component schema; inline object schemas are not
+  allowed (checked in review - Redocly has no built-in rule for it). Inline
+  primitive schemas on parameters are fine.
+- Every operation has a unique camelCase `operationId` (`listSubscriptions`,
+  `getSubscription`) and one tag, the area. Errors use the shared
+  `ProblemDetails` responses.
+
+**Components (`api/components/`)**
+
+- One component per file. The file name is the component name, PascalCase:
+  `components/schemas/subscriptions/Subscription.yaml` is registered as
+  `Subscription`. Names are global and must be unique across areas.
+- Schemas live in the folder of the area that owns them; anything used by more
+  than one area goes in `components/schemas/common/` (`Money`, `ProblemDetails`,
+  `PageInfo`).
+- Request and response models are separate schemas
+  (`CreateSubscriptionRequest`, `Subscription`).
+- Components do not reference path files. Schemas reference other schemas only.
+
+**References**
+
+- Between files, `$ref` is a relative file path
+  (`../../components/schemas/common/Money.yaml`). Inside a split file `#/...`
+  points at that file, not the root, so never use `#/components/...` there.
+- Every component file must be registered in the root; an unregistered file is
+  inlined by the bundler and becomes an anonymous type in the client.
+
+**Workflow**
+
+- Route keys, component names and `operationId`s are stable: they become client
+  method and type names. Renaming one is an API change.
+- Edit the source, run `npm --prefix api run lint` and
+  `npm --prefix api run bundle`, and commit the source and `api/payloop.v1.yaml`
+  together. `api/redocly.yaml` extends the recommended ruleset and adds
+  `no-unused-components` and unique `operationId`s. Inline body schemas are
+  caught by review, not lint.
+
+### Controllers
+
+- Controllers implement the contract: no endpoint, status code or field the
+  contract does not declare. The endpoint-coverage integration test must pass.
 - `[ApiController]`, route prefix `api/v1/<resource>`, plural kebab-case nouns.
 - Controllers are thin: map contract -> service call -> map result -> contract.
 - Request/response contracts are `record`s in `Payloop.Api/Contracts/<Feature>/`.
   No domain entities, no EF entities, no anonymous types in responses.
-- Every action declares: `[HttpX(..., Name = "VerbNoun")]` (this becomes the
-  OpenAPI `operationId` and the generated client method name, so keep it
-  stable and unique), `[ProducesResponseType<T>(...)]` for every status it can
-  return, and `ProblemDetails` for errors.
+- Every action declares: `[HttpX(..., Name = "<operationId>")]` mirroring the
+  camelCase `operationId` authored in the contract (it is the generated client
+  method name, so keep it stable and unique), `[ProducesResponseType<T>(...)]`
+  for every status it can return, and `ProblemDetails` for errors.
 - Enums serialize as strings. Money is `{ amountMinor: integer, currency: "EUR" }`.
   Dates are ISO 8601 (`date` or `date-time`).
 - List endpoints are paginated; the feature spec defines the style.
 - File uploads: `multipart/form-data` with `IFormFile`, size limit configured,
   content type checked.
 - The tenant id is never a parameter, route segment or body field.
-- After any API change, rebuild and commit `openapi/payloop.v1.json`.
 
 ## Database and EF Core
 

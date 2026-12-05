@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/backend/">
+    <Project Path="Payloop.Domain/Payloop.Domain.csproj" />
+    <Project Path="Payloop.Application/Payloop.Application.csproj" />
+    <Project Path="Payloop.Infrastructure/Payloop.Infrastructure.csproj" />
+    <Project Path="Payloop.Database/Payloop.Database.csproj" />
+    <Project Path="Payloop.Api/Payloop.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/backend/">
+    <Project Path="../../tests/backend/Payloop.Domain.Tests/Payloop.Domain.Tests.csproj" />
+    <Project Path="../../tests/backend/Payloop.Application.Tests/Payloop.Application.Tests.csproj" />
+    <Project Path="../../tests/backend/Payloop.Integration.Tests/Payloop.Integration.Tests.csproj" />
+    <Project Path="../../tests/backend/Payloop.Architecture.Tests/Payloop.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

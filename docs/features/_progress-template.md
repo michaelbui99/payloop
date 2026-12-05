@@ -32,7 +32,7 @@ disputes of review findings (finding id + reason).
 
 - [ ] Durable decisions recorded: spec section 8 or a conventions line; an ADR only if it passes the gate and the human agreed
 - [ ] Deviations: spec updated to match the code
-- [ ] Spec sections 1-8 match the code and the committed OpenAPI
+- [ ] Spec sections 1-8 match the code and the committed OpenAPI bundle
 - [ ] `docs/domain.md` and `ARCHITECTURE.md` updated
 - [ ] New conventions added to `docs/conventions.md`
 - [ ] Remaining minor/nit findings reported to the human

@@ -1,7 +1,7 @@
 # Architecture
 
 > Status: initial architecture. Update this file whenever boundaries change.
-> Rationale lives in `docs/decisions/` (ADR-0002 to ADR-0005).
+> Rationale lives in `docs/decisions/` (ADR-0002 to ADR-0006).
 
 ## Purpose
 
@@ -21,6 +21,7 @@ flowchart LR
 ## Repository layout (monorepo)
 
 ```
+api/            OpenAPI source (paths, components) + bundled contract
 src/backend/    .NET solution (Payloop.slnx)
 src/frontend/   Angular workspace
 tests/          backend tests, e2e (Playwright), synthetic fixtures
@@ -29,8 +30,8 @@ docs/           living feature specs, ADRs, workflow
 compose.yaml    local PostgreSQL
 ```
 
-One build per side (`dotnet` and `npm`). No monorepo orchestrator for now; CI
-uses path filters. Revisit if the repo grows.
+One build per side (`dotnet`, plus npm in `api/` and `src/frontend/`). No monorepo
+orchestrator for now; CI uses path filters. Revisit if the repo grows.
 
 ## Backend structure
 
@@ -114,18 +115,35 @@ Errors: services throw `ValidationException`, `NotFoundException` or
   and check that every EF entity can be queried, so EF/SQL drift fails the build.
 - Bank profiles keep their column mapping as `jsonb`.
 
-## API contract and client generation (see ADR-0005)
+## API contract and client generation (see ADR-0006)
 
 ```mermaid
 flowchart LR
-    Ctl["Controllers + contracts<br/>(attributes, XML docs)"] -->|"dotnet build"| Spec["openapi/payloop.v1.json<br/>(committed)"]
+    subgraph Source["api/ (hand-written)"]
+        Root["openapi.yaml<br/>(registry)"]
+        Paths["paths/&lt;area&gt;/*.yaml<br/>(endpoints)"]
+        Comp["components/**<br/>(models, params, responses)"]
+        Root -->|"$ref"| Paths
+        Root -->|"$ref"| Comp
+        Paths -->|"$ref"| Comp
+    end
+    Source -->|"redocly lint + bundle"| Spec["api/payloop.v1.yaml<br/>(committed)"]
     Spec -->|"ng-openapi-gen"| Client["src/app/api/generated<br/>(git-ignored)"]
     Client --> Feat["Angular features"]
-    Spec -. "CI fails if a build changes it" .-> Ctl
+    Ctl["Controllers + contracts"] -. "endpoint-coverage test" .-> Spec
 ```
 
-The OpenAPI document is the single source of truth for the HTTP API. Feature
-docs describe the intended API; the committed spec describes the actual one.
+The contract is authored by hand under `api/` in three layers with one concern
+each: the root `openapi.yaml` registers every path and component; `paths/<area>/`
+holds endpoints only, one path item per file; `components/` holds models and
+shared parameters and responses only, one per file. References run root ->
+paths -> components and root -> components, never back. Redocly lints the source
+and bundles it into `api/payloop.v1.yaml`. Layout and naming rules are in
+`docs/conventions.md`. The bundle is the single source of truth for the HTTP API: it is
+committed, consumed by the client generator, and diffed in CI so it cannot drift
+from its source. Controllers implement it; an integration test asserts every
+operation in the bundle is implemented and vice versa. Feature docs describe the
+intended API, the bundle the actual one.
 
 ## Frontend structure
 
@@ -226,8 +244,10 @@ sequenceDiagram
 | Frontend unit    | Vitest                                          | Components, services, formatting                    |
 | E2E              | Playwright                                      | Upload + mapping flow, dashboard                    |
 
-Golden-file tests per bank profile use synthetic statements in
-`tests/fixtures/`. Test names or comments reference AC IDs.
+An integration test loads `api/payloop.v1.yaml`, enumerates the ASP.NET Core
+endpoints and fails when an operation exists on one side only. Golden-file tests
+per bank profile use synthetic statements in `tests/fixtures/`. Test names or
+comments reference AC IDs.
 
 ## Decisions
 

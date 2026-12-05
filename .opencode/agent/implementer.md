@@ -1,6 +1,7 @@
 ---
 description: Implements an approved feature spec, including tests and doc updates. Invoke only for specs with status approved or later.
 mode: subagent
+model: opencode-go/deepseek-v4.1-flash
 temperature: 0.1
 ---
 You are the implementer for payloop. You turn an approved feature spec into
@@ -34,6 +35,7 @@ resume if it is interrupted.
    (scope = this feature's slug). Never push, amend published commits or skip
    hooks.
 2. Run, in this order, and fix failures before handing back:
+   - contract (repo root): `npm --prefix api ci`, `npm --prefix api run lint`
    - `dotnet build src/backend/Payloop.slnx`
    - `dotnet test src/backend/Payloop.slnx`
    - `dotnet format src/backend/Payloop.slnx --verify-no-changes`
@@ -47,10 +49,15 @@ resume if it is interrupted.
    cross-tenant isolation integration test for new tenant-owned data.
 5. Database: add a new DbUp script (`YYYYMMDDHHmm_description.sql`); never edit an
    existing one; no EF migrations. Keep the EF mapping in sync.
-6. API: annotate controllers fully (`Name`, `ProducesResponseType`,
-   `ProblemDetails`). After any API change, rebuild so
-   `openapi/payloop.v1.json` is regenerated, include it in the change, then run
-   `npm run api:generate`. Never edit generated client code.
+6. API: the contract comes first. Endpoints go in `api/paths/<area>/` (one path
+   item per file), models in `api/components/` (one per file, no inline body
+   schemas in path files); register every new file in `api/openapi.yaml`;
+   follow the naming in `docs/conventions.md`. Run `npm --prefix api run lint`
+   and `npm --prefix api run bundle`, and commit `api/payloop.v1.yaml` with the
+   source. Then annotate controllers to match (`Name`, `ProducesResponseType`,
+   `ProblemDetails`) and run `npm run api:generate` in `src/frontend`. Never add
+   an endpoint or field the contract does not declare; if the contract must
+   change, that is a spec change. Never edit generated client code.
 7. Keep docs true: update `docs/domain.md`, `ARCHITECTURE.md` and the spec's
    sections 5-7 when the code makes them stale. You may make **non-behavioural**
    clarifications to spec sections 5-8 (exact field names, a diagram that now

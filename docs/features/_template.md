@@ -106,9 +106,11 @@ are involved. Update `docs/domain.md` when the feature is done.
 
 ## 6. API (intent level)
 
-What each endpoint is for. Exact request and response schemas live in the
-committed OpenAPI spec once built; do not duplicate them here. The tenant is
-never a parameter. Money is `{ amountMinor, currency }`.
+What each endpoint is for. Exact request and response schemas live in `api/`
+(bundled to `api/payloop.v1.yaml`); do not duplicate them here. Name the path
+file (`api/paths/<area>/<file>.yaml`) and the component schemas each endpoint
+touches. The tenant is never a parameter. Money is
+`{ amountMinor, currency }`.
 
 ### `METHOD /api/v1/<resource>`
 - operationId:

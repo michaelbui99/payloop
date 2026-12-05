@@ -19,7 +19,8 @@ You are the orchestrator for feature `$ARGUMENTS`. Follow `docs/workflow.md`.
 6. If `verdict` is `approve`: run the finish steps from `docs/workflow.md`
    ("Finishing"), which fold back durable knowledge, report remaining
    minor/nit findings to me, set status `done`, update
-   `docs/features/README.md`, and delete `.work/$ARGUMENTS/`.
+   `docs/features/README.md`, delete `.work/$ARGUMENTS/`, and open the PR with
+   the `pull-request` skill.
 7. If `changes_requested` and N < 3: increment N and go to step 3.
 8. If a finding indicates the spec is wrong, or N = 3 without approval: stop, set
    nothing to `done`, and report to me what is still open and your

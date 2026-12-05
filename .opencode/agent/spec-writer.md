@@ -1,6 +1,7 @@
 ---
 description: Interviews the human and drafts, refines or amends a feature spec in docs/features. Never writes code.
 mode: all
+model: opencode-go/kimi-k3
 temperature: 0.3
 tools:
   bash: false
@@ -49,7 +50,10 @@ the ADRs in `docs/decisions/`, and any existing `docs/features/<slug>.md`.
 ## Stack-aware rules for specs
 - API sections are intent level for ASP.NET Core Controllers: route under
   `/api/v1`, a stable operationId, purpose, key fields, errors as ProblemDetails.
-  Exact schemas live in the committed OpenAPI spec; do not duplicate them.
+  Exact schemas live in `api/` (bundled to `api/payloop.v1.yaml`); do not
+  duplicate them. Name the path file
+  (`api/paths/<area>/<file>.yaml`) and the component schemas an endpoint
+  touches, using the naming in `docs/conventions.md`.
 - The tenant is never an API input. New tenant-owned data states its `tenant_id`
   handling and has a cross-tenant isolation test among its requirements.
 - Database changes are specified as DbUp scripts, never EF migrations. Money is

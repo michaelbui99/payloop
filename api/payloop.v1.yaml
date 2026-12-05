@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: payloop API
+  version: '1'
+  description: Recurring payments derived from bank statements.
+servers:
+  - url: /api/v1
+security: []
+tags:
+  - name: health
+    description: Liveness and database reachability.
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags:
+        - health
+      summary: Liveness plus database reachability
+      responses:
+        '200':
+          description: API and database are reachable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: API is reachable, database is not.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      description: Health of the walking skeleton.
+      required:
+        - status
+        - database
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - degraded
+        database:
+          type: string
+          enum:
+            - ok
+            - down
+      additionalProperties: false
+    ProblemDetails:
+      type: object
+      description: RFC 9457 problem details.
+      required:
+        - title
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+    ValidationProblemDetails:
+      type: object
+      description: RFC 9457 problem details for validation failures.
+      required:
+        - title
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
