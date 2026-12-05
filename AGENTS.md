@@ -164,13 +164,15 @@ Layout and naming: `docs/conventions.md`, section API.
     against the gate in `docs/decisions/README.md`, and the human decides.
 15. **Conventional Commits** for every commit message and PR title, via the
     `conventional-commits` skill. Commit only as the workflow prescribes or when
-    asked. Never push, force-push, skip hooks or rewrite published commits.
+    asked. Never push, force-push, skip hooks or rewrite published commits. The
+    one exception: the `pull-request` skill pushes the feature branch (plain push,
+    never force) when it opens the PR at the end of `/finish`.
 
 ## Agents (`.opencode/agent/`)
 
 | Agent         | Mode        | Model                             | Purpose                                               | Can edit code  |
 | ------------- | ----------- | --------------------------------- | ----------------------------------------------------- | -------------- |
-| `spec-writer` | primary/sub | session model (see below)         | Interviews the human, drafts and refines feature docs | No (docs only) |
+| `spec-writer` | primary/sub | `opencode-go/kimi-k3` (fallback)  | Interviews the human, drafts and refines feature docs | No (docs only) |
 | `implementer` | subagent    | `opencode-go/deepseek-v4.1-flash` | Implements an approved feature doc                    | Yes            |
 | `reviewer`    | subagent    | `opencode-go/glm-5.3`             | Reviews the implementation; outputs JSON findings     | No (read-only) |
 
@@ -178,7 +180,7 @@ Models are set in each agent's frontmatter, never in commands. The reviewer uses
 a different model family from the implementer on purpose; keep it that way.
 Spec work is normally done in Claude Code (Opus, on the owner's Claude
 subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
-`spec-writer` is the fallback and runs on whatever model the session uses.
+`spec-writer` is the fallback, on `opencode-go/kimi-k3`.
 
 ## Commands (`.opencode/command/`)
 
@@ -188,7 +190,7 @@ subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
 | `/implement <slug>`    | Run `implementer` against an approved spec                    |
 | `/review <slug>`       | Run `reviewer` once and print the JSON                        |
 | `/feature-loop <slug>` | Orchestrate implement -> review rounds until approved, then finish |
-| `/finish <slug>`       | Fold back durable knowledge, mark done, delete `.work/<slug>/` |
+| `/finish <slug>`       | Fold back durable knowledge, mark done, delete `.work/<slug>/`, open the PR |
 | `/adr <topic>`         | Check a decision against the ADR gate; draft an ADR only if it passes |
 
 ## Skills (`.opencode/skills/`)
@@ -196,6 +198,7 @@ subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
 | Skill                  | Use when                                                             |
 | ---------------------- | -------------------------------------------------------------------- |
 | `conventional-commits` | Creating or amending a commit, suggesting a message, writing a PR title |
+| `pull-request`         | Last step of `/finish`: push `feat/<slug>` and open its PR against `main` |
 
 ## Definition of done (feature)
 
@@ -206,4 +209,4 @@ subscription) via `CLAUDE.md` and `.claude/commands/`; the OpenCode
 - Reviewer's latest round has `verdict: "approve"` (no open blocker/major).
 - The spec, `ARCHITECTURE.md` and `docs/domain.md` match the code.
 - `/finish` has run: durable knowledge folded back, status `done` in the spec and
-  in `docs/features/README.md`, and `.work/<slug>/` deleted.
+  in `docs/features/README.md`, `.work/<slug>/` deleted, and the PR opened.

@@ -17,5 +17,9 @@ Finish feature `$ARGUMENTS`, following "Finishing" in `docs/workflow.md`.
 5. `git rm -r .work/$ARGUMENTS/` and commit with the message
    `chore($ARGUMENTS): fold back and clean up work state` (see the
    `conventional-commits` skill).
+6. Open the pull request with the `pull-request` skill (push `feat/$ARGUMENTS`,
+   create the PR against `main`) and give me its URL. If the skill reports the
+   feature is not ready or the push is rejected, stop and tell me.
 
 Never set status `approved`. Never leave anything in `.work/$ARGUMENTS/`.
+Never merge the PR.
