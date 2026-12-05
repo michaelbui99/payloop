@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    name: API contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm --prefix api ci
+      - run: npm --prefix api run lint
+      - name: Bundle matches source
+        run: |
+          npm --prefix api run bundle
+          git diff --exit-code -- api/payloop.v1.yaml \
+            || { echo "::error::api/payloop.v1.yaml is out of date. Run 'npm --prefix api run bundle' and commit it."; exit 1; }
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet build src/backend/Payloop.slnx
+      # Integration tests use Testcontainers; Docker is available on ubuntu-latest.
+      - run: dotnet test src/backend/Payloop.slnx --no-build
+      - run: dotnet format src/backend/Payloop.slnx --verify-no-changes
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run api:generate
+      - run: npm run lint
+      - run: npm test -- --no-watch
+      - run: npm run build
+
+  conventions:
+    name: PR conventions
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PR title is a Conventional Commit
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | bash .opencode/skills/conventional-commits/scripts/check-commit-msg.sh -
+      - name: .work/ holds only its README
+        run: |
+          leftovers="$(find .work -mindepth 1 ! -name README.md)"
+          if [ -n "$leftovers" ]; then
+            echo "::error::.work/ must be empty before merge (run /finish). Found:"
+            echo "$leftovers"
+            exit 1
+          fi
