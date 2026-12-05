@@ -10,6 +10,12 @@ describe('design tokens', () => {
     '--pl-info',
     '--pl-info-container',
     '--pl-cat-1',
+    '--pl-cat-2',
+    '--pl-cat-3',
+    '--pl-cat-4',
+    '--pl-cat-5',
+    '--pl-cat-6',
+    '--pl-cat-7',
     '--pl-cat-8',
     '--pl-space-1',
     '--pl-space-8',
@@ -22,6 +28,16 @@ describe('design tokens', () => {
     '--pl-ease-emphasized',
     '--pl-shimmer',
   ];
+
+  it('enables Material strong focus indicators (NFR-1)', () => {
+    // Arrange / Act
+    const theme = readFileSync('src/styles/_theme.scss', 'utf8');
+
+    // Assert
+    expect(theme).toContain('mat.strong-focus-indicators');
+    expect(theme).toContain('border-width: 2px');
+    expect(theme).toContain('border-color: var(--mat-sys-primary)');
+  });
 
   it('replaces the prebuilt Material theme and the Roboto/grey scaffold (FR-8)', () => {
     // Arrange

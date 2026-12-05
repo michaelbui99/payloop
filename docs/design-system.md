@@ -322,6 +322,12 @@ src/frontend/src/styles/
 src/app/shared/ui/    pl-* components
 ```
 
+Material controls get the 2 px `primary` focus ring from
+`mat.strong-focus-indicators(...)` (enabled in `_theme.scss`); every other
+focusable element uses the global `:focus-visible` rule in `_utilities.scss`.
+Both satisfy §11; the Material ring hugs the control box instead of offsetting
+by 2 px.
+
 Sketch of `_theme.scss` (Angular Material 3 theming API):
 
 ```scss

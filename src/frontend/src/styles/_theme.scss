@@ -5,6 +5,15 @@
 html {
   color-scheme: light dark;
 
+  // Visible 2 px primary ring on Material controls (NFR-1). Non-Material
+  // elements get theirs from the global :focus-visible rule.
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--mat-sys-primary),
+      border-width: 2px,
+    )
+  );
+
   @include mat.theme(
     (
       color: (
