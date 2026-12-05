@@ -1,26 +1,25 @@
 # Progress: app-shell
 
-Status: implementing    Round: 1    Branch: docs/app-shell
+Status: in-code-review    Round: 1    Branch: docs/app-shell
 Spec approved at: 82bd7a6
 
 ## Next step
 
-Build the styles foundation: install the three approved font/icon packages, write
-`src/frontend/src/styles/` (`_tokens.scss`, `_theme.scss`, `_utilities.scss`,
-`styles.scss`), the inline pre-boot theme script and the logo assets, then add the
-FR-8 token spec.
+Implementation complete and all frontend gates pass (lint, 48 unit tests,
+build). Review round 1 has not run yet; next is `/review app-shell`. Then address
+findings.
 
 ## Plan
 
-- [ ] Slice 1: styles foundation - deps, tokens/theme/utilities, fonts, Material
+- [x] Slice 1: styles foundation - deps, tokens/theme/utilities, fonts, Material
       Symbols, index.html theme script, logo assets (FR-8, NFR-2, NFR-3, NFR-5).
-- [ ] Slice 2: theme preference service + theme menu (US-2, AC-8, AC-9, AC-10,
+- [x] Slice 2: theme preference service + theme menu (US-2, AC-8, AC-9, AC-10,
       BR-5, NFR-4).
-- [ ] Slice 3: shared `pl-*` primitives with specs (FR-1..FR-7, BR-2, BR-3, BR-4).
-- [ ] Slice 4: shell, navigation, routes, placeholder pages, settings + system
+- [x] Slice 3: shared `pl-*` primitives with specs (FR-1..FR-7, BR-2, BR-3, BR-4).
+- [x] Slice 4: shell, navigation, routes, placeholder pages, settings + system
       status (US-1, US-3, AC-1..AC-7, AC-11, BR-1, BR-6).
-- [ ] Run full gates (api lint/bundle, dotnet, frontend lint/test/build) and
-      update docs (ARCHITECTURE frontend structure, spec 5-7 if stale).
+- [x] Run frontend gates and update docs (ARCHITECTURE frontend structure,
+      design-system §12 file list).
 
 ## Log
 
@@ -28,6 +27,20 @@ FR-8 token spec.
 - 2026-12-05: `--no-verify` was used by mistake on the approved-commit record;
   re-committed with hooks enabled (no hooks exist in this repo). No published
   commit was amended.
+- 2026-12-05: Angular Material 22 built-in `$orange-palette` is used as the seed
+  and every design-system §3.1 role is overridden with the exact values, instead
+  of generating a `theme-colors` file. Same visual result, no generated file.
+- 2026-12-05: Fraunces ships no Latin-only stylesheet, so `_fonts.scss` declares
+  the face against the package's Latin woff2 directly (NFR-3).
+- 2026-12-05: `eslint.config.js` component-selector prefixes are `app` and `pl`
+  so the design-system `pl-*` shared components lint cleanly.
+- 2026-12-05: FR-8 token test reads the styles sources with `node:fs` because the
+  Angular unit-test build does not inject global styles into jsdom; it also
+  asserts the prebuilt Material theme and Roboto/grey scaffold are gone.
+- 2026-12-05: backend and API gates skipped: this feature changes only
+  `src/frontend` (spec §6: no API change) and does not touch the contract.
+- 2026-12-05: docs updated non-behaviourally: ARCHITECTURE frontend structure and
+  design-system §12 file list (adds `_fonts.scss`, notes app-shell implemented it).
 
 ## Fold-back (completed by /finish)
 

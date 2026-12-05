@@ -149,8 +149,9 @@ intended API, the bundle the actual one.
 
 ```
 src/frontend/src/app/
-  core/        app config, interceptors (ProblemDetails -> UI errors), layout
-  shared/      reusable presentational components, pipes (e.g. money formatting)
+  core/        app config, interceptors (ProblemDetails -> UI errors),
+               layout (responsive shell), theme, navigation, title strategy
+  shared/      reusable presentational components (shared/ui/pl-*), pipes
   features/    one folder per feature slug (statement-import, dashboard, ...)
   api/generated/   generated client (git-ignored, never edited)
 ```

@@ -309,14 +309,16 @@ as words ("Likely", "Needs review"), not percentages.
 
 ## 12. Implementation (frontend)
 
-Set up by `project-scaffold`:
+Implemented by `app-shell` (the `project-scaffold` stub only
+had a bare `styles.scss`):
 
 ```
 src/frontend/src/styles/
+  _fonts.scss         self-hosted Fraunces Latin subset (Figtree via @fontsource)
   _tokens.scss        --pl-* tokens (light-dark() values from this doc)
   _theme.scss         mat.theme(...) + mat.theme-overrides(...) + component overrides
   _utilities.scss     .pl-num, focus ring, visually-hidden
-  styles.scss         imports fonts, the three files above
+  styles.scss         imports fonts, the files above
 src/app/shared/ui/    pl-* components
 ```
 
