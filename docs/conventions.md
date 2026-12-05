@@ -102,7 +102,8 @@ api/
   (`/a/{id}/b/{bId}` -> `a/item.b.item.yaml`).
 - A path file holds operations, parameters and responses only. Every request and
   response body is a `$ref` to a component schema; inline object schemas are not
-  allowed (lint enforces this). Inline primitive schemas on parameters are fine.
+  allowed (checked in review - Redocly has no built-in rule for it). Inline
+  primitive schemas on parameters are fine.
 - Every operation has a unique camelCase `operationId` (`listSubscriptions`,
   `getSubscription`) and one tag, the area. Errors use the shared
   `ProblemDetails` responses.
@@ -134,7 +135,8 @@ api/
 - Edit the source, run `npm --prefix api run lint` and
   `npm --prefix api run bundle`, and commit the source and `api/payloop.v1.yaml`
   together. `api/redocly.yaml` extends the recommended ruleset and adds
-  `no-unused-components`, unique `operationId`s and the no-inline-schema rule.
+  `no-unused-components` and unique `operationId`s. Inline body schemas are
+  caught by review, not lint.
 
 ### Controllers
 
@@ -144,10 +146,10 @@ api/
 - Controllers are thin: map contract -> service call -> map result -> contract.
 - Request/response contracts are `record`s in `Payloop.Api/Contracts/<Feature>/`.
   No domain entities, no EF entities, no anonymous types in responses.
-- Every action declares: `[HttpX(..., Name = "VerbNoun")]` (this becomes the
-  OpenAPI `operationId` and the generated client method name, so keep it
-  stable and unique), `[ProducesResponseType<T>(...)]` for every status it can
-  return, and `ProblemDetails` for errors.
+- Every action declares: `[HttpX(..., Name = "<operationId>")]` mirroring the
+  camelCase `operationId` authored in the contract (it is the generated client
+  method name, so keep it stable and unique), `[ProducesResponseType<T>(...)]`
+  for every status it can return, and `ProblemDetails` for errors.
 - Enums serialize as strings. Money is `{ amountMinor: integer, currency: "EUR" }`.
   Dates are ISO 8601 (`date` or `date-time`).
 - List endpoints are paginated; the feature spec defines the style.

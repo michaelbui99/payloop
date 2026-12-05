@@ -1,7 +1,7 @@
 ---
 slug: project-scaffold
 title: Monorepo skeleton - backend, frontend, DB and contract pipeline
-status: in-code-review
+status: done
 tier: full
 depends_on: []
 adrs: [2, 3, 4, 6]
@@ -253,7 +253,3 @@ stateDiagram-v2
   `package.json` rather than pinned in this spec.
 - Tests reference requirement ids; integration tests use Testcontainers
   PostgreSQL and the real DbUp scripts.
-
-## Open questions
-
-None. Section 8 records the decisions taken.

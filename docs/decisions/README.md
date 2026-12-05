@@ -75,7 +75,7 @@ part (ORM, UI framework, schema tool, auth provider), a licence exception.
 | [0003](0003-multi-tenancy.md)               | Multi-tenancy: single tenant now, tenant-ready  | accepted |
 | [0004](0004-schema-management-dbup.md)      | Schema management with DbUp; EF Core for access | accepted |
 | [0005](0005-openapi-contract-and-client.md) | OpenAPI contract; generated Angular client      | superseded |
-| [0006](0006-design-first-openapi.md)        | Design-first OpenAPI; paths/components split    | proposed   |
+| [0006](0006-design-first-openapi.md)        | Design-first OpenAPI; paths/components split    | accepted   |
 
 ## Likely future ADRs
 
