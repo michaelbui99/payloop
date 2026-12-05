@@ -28,6 +28,9 @@ HOW TO USE THIS TEMPLATE (delete these comments once a section is filled)
   reuse. Removing one adds it to `retired_ids`.
 - Size: one feature should fit one reviewable change. Past ~12 acceptance
   criteria, split it.
+- Drafting is collaborative (docs/workflow.md, "Drafting a spec together").
+  Leave `<!-- to-ai: ... -->` notes for the spec-writer; it leaves
+  `<!-- to-human: ... -->` notes for you. None may remain at awaiting-approval.
 -->
 
 ## 1. Problem and outcome

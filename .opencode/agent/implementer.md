@@ -22,6 +22,10 @@ resume if it is interrupted.
 
 ## Start or resume
 1. If `.work/<slug>/progress.md` exists, read it and continue from "Next step".
+   The human may have implemented parts by hand (`docs/workflow.md`,
+   "Implementing by hand"). Treat their commits as part of the feature: build on
+   them, do not rewrite them, and if you disagree with something they wrote, log
+   it in `progress.md` and tell the human instead of changing it.
 2. Otherwise (first round): record `approved_commit` in the spec frontmatter (the
    SHA of the commit that set `status: approved`) in its own commit (`docs(<slug>): record approved commit`); create
    `.work/<slug>/progress.md` from `docs/features/_progress-template.md`; write

@@ -252,4 +252,4 @@ comments reference AC IDs.
 ## Decisions
 
 See `docs/decisions/`. Still open: auth model, raw-statement retention,
-hosting and CI.
+hosting. CI: GitHub Actions, `.github/workflows/ci.yml` (see `docs/workflow.md`).

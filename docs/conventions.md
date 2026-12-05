@@ -238,7 +238,10 @@ api/
 
 ## Git
 
-- One feature per branch: `feat/<slug>`.
+- One feature per branch: `feat/<slug>`. Changes without a spec (refactors,
+  tooling, docs) use `<type>/<short-description>` (see `docs/workflow.md`).
+- `git config core.hooksPath .githooks` once per clone: the `commit-msg` hook runs
+  the `conventional-commits` skill's checker. Never skip it.
 - Commit messages and PR titles follow Conventional Commits (skill
   `conventional-commits`): `<type>(<scope>)!: <description>`, scope = the feature
   slug or an area. Small commits, one logical change each, tests and docs in the
