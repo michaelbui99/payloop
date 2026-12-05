@@ -41,6 +41,12 @@ findings.
   `src/frontend` (spec §6: no API change) and does not touch the contract.
 - 2026-12-05: docs updated non-behaviourally: ARCHITECTURE frontend structure and
   design-system §12 file list (adds `_fonts.scss`, notes app-shell implemented it).
+- 2026-12-05: `pl-merchant-avatar` with no category uses the outline colour at
+  the same 18 % tint as a category, because solid `outline` under `on-surface`
+  initials would fail text contrast (NFR-1).
+- 2026-12-05: removed the `outline: none` rule on the focused page heading and
+  main region so the global 2 px focus ring applies to every focusable element
+  (NFR-1, design-system §11).
 
 ## Fold-back (completed by /finish)
 
