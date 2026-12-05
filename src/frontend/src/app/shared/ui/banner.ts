@@ -83,8 +83,14 @@ export class PlBanner {
   public readonly kind = input.required<BannerKind>();
   public readonly title = input.required<string>();
   public readonly actionLabel = input<string | null>(null);
+  public readonly announce = input(true);
   public readonly action = output<void>();
 
   protected readonly icon = computed(() => BANNER_ICONS[this.kind()]);
-  protected readonly role = computed(() => (this.kind() === 'error' ? 'alert' : 'status'));
+  protected readonly role = computed(() => {
+    if (!this.announce()) {
+      return null;
+    }
+    return this.kind() === 'error' ? 'alert' : 'status';
+  });
 }

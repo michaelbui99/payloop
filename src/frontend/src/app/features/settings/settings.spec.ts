@@ -60,6 +60,23 @@ describe('SettingsPage', () => {
     expect(fixture.nativeElement.querySelector('pl-banner')).toBeNull();
   });
 
+  it('keeps one status region across state changes', async () => {
+    // Arrange
+    const fixture = await render();
+    const region = fixture.nativeElement.querySelector('[role="status"]');
+    expect(region).not.toBeNull();
+
+    // Act
+    http.expectOne('/api/v1/health').flush({ status: 'ok', database: 'ok' });
+    await settle(fixture);
+
+    // Assert
+    expect(fixture.nativeElement.querySelector('[role="status"]')).toBe(region);
+    expect(fixture.nativeElement.querySelectorAll('[role="status"], [role="alert"]').length).toBe(
+      1,
+    );
+  });
+
   it('shows degraded as a banner with a Retry action that reloads', async () => {
     // Arrange
     const fixture = await render();
@@ -75,7 +92,8 @@ describe('SettingsPage', () => {
 
     // Assert
     const banner = fixture.nativeElement.querySelector('pl-banner') as HTMLElement;
-    expect(banner.getAttribute('role')).toBe('status');
+    expect(banner.getAttribute('role')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="status"]')).not.toBeNull();
     expect(text(fixture)).toContain('database is unreachable');
     const retry = banner.querySelector('button') as HTMLButtonElement;
     expect(retry.textContent).toContain('Retry');
@@ -105,7 +123,8 @@ describe('SettingsPage', () => {
 
     // Assert
     const banner = fixture.nativeElement.querySelector('pl-banner') as HTMLElement;
-    expect(banner.getAttribute('role')).toBe('alert');
+    expect(banner.getAttribute('role')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="status"]')).not.toBeNull();
     expect(text(fixture)).toContain('Something broke.');
     expect(banner.querySelector('button')?.textContent).toContain('Retry');
   });

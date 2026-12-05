@@ -160,7 +160,9 @@ injected services and a Vitest spec covering the listed behaviour.
 - **FR-5** *(unit)*: `pl-banner` takes `kind` (`info` | `success` | `warning` |
   `error`), `title` and projected body text, plus an optional action
   (label + output event); it uses `role="alert"` for error and `role="status"`
-  otherwise, and always shows the kind's icon.
+  otherwise, and always shows the kind's icon. An `announce` input (default
+  true) drops its own live region when an ancestor already announces, so a
+  status change is not read twice.
 - **FR-6** *(unit)*: `pl-empty-state` takes `icon`, `title`, `text` and an
   optional action (label + output event, or a router link) rendered as the
   view's one `matButton="filled"`.

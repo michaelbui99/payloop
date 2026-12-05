@@ -26,6 +26,12 @@ class ActionHost {
   public actions = 0;
 }
 
+@Component({
+  imports: [PlBanner],
+  template: ` <pl-banner kind="error" title="Boom" [announce]="false">Body text</pl-banner> `,
+})
+class SilentHost {}
+
 // FR-5: role, icon and optional action.
 describe('PlBanner', () => {
   it('uses role status for non-error kinds and shows the kind icon', async () => {
@@ -50,6 +56,16 @@ describe('PlBanner', () => {
     const banner = fixture.nativeElement.querySelector('pl-banner') as HTMLElement;
     expect(banner.getAttribute('role')).toBe('alert');
     expect(banner.textContent).toContain('error');
+  });
+
+  it('omits its own live region when announce is false', async () => {
+    // Arrange / Act
+    const fixture = TestBed.createComponent(SilentHost);
+    fixture.detectChanges();
+
+    // Assert
+    const banner = fixture.nativeElement.querySelector('pl-banner') as HTMLElement;
+    expect(banner.getAttribute('role')).toBeNull();
   });
 
   it('renders an optional action and emits on click', async () => {
