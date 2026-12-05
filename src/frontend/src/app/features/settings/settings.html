@@ -3,40 +3,29 @@
 <section class="system-status" aria-labelledby="system-status-title">
   <h2 id="system-status-title" class="section-title">System status</h2>
 
-  <div aria-live="polite">
-    @switch (view().kind) {
-      @case ('loading') {
-        <div class="loading" aria-busy="true">
-          <pl-skeleton shape="text" width="14rem" />
-          <pl-skeleton shape="text" width="10rem" />
-          <span class="pl-visually-hidden">Checking the API and database.</span>
-        </div>
-      }
-      @case ('ok') {
-        <p class="ok">
-          <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
-          <span>payloop is working</span>
-        </p>
-      }
-      @case ('degraded') {
-        <pl-banner
-          kind="warning"
-          title="Database unreachable"
-          actionLabel="Retry"
-          (action)="retry()"
-        >
-          The API is up, but the database is unreachable.
-        </pl-banner>
-      }
-      @case ('error') {
-        <pl-banner
-          kind="error"
-          title="Can't reach payloop"
-          actionLabel="Retry"
-          (action)="retry()"
-          >{{ errorMessage() }}</pl-banner
-        >
-      }
+  @switch (view().kind) {
+    @case ('loading') {
+      <div class="loading" aria-busy="true">
+        <pl-skeleton shape="text" width="14rem" />
+        <pl-skeleton shape="text" width="10rem" />
+        <span class="pl-visually-hidden" role="status">Checking the API and database.</span>
+      </div>
     }
-  </div>
+    @case ('ok') {
+      <p class="ok" role="status">
+        <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+        <span>payloop is working</span>
+      </p>
+    }
+    @case ('degraded') {
+      <pl-banner kind="warning" title="Database unreachable" actionLabel="Retry" (action)="retry()">
+        The API is up, but the database is unreachable.
+      </pl-banner>
+    }
+    @case ('error') {
+      <pl-banner kind="error" title="Can't reach payloop" actionLabel="Retry" (action)="retry()">{{
+        errorMessage()
+      }}</pl-banner>
+    }
+  }
 </section>
