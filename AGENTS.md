@@ -27,6 +27,7 @@ Single-user today, **designed to be multi-tenant** (see ADR-0003).
 | The HTTP contract                 | `api/openapi.yaml` (bundle: `api/payloop.v1.yaml`) |
 | Terms, entities, money/date rules | `docs/domain.md`                       |
 | Code style, testing, layering     | `docs/conventions.md`                  |
+| UI: tokens, components, patterns  | `docs/design-system.md`                |
 | The development workflow          | `docs/workflow.md`                     |
 | The feature you are working on    | `docs/features/<slug>.md`              |
 | Resuming interrupted work         | `.work/<slug>/progress.md`             |
@@ -167,6 +168,8 @@ Layout and naming: `docs/conventions.md`, section API.
     asked. Never push, force-push, skip hooks or rewrite published commits. The
     one exception: the `pull-request` skill pushes the feature branch (plain push,
     never force) when it opens the PR at the end of `/finish`.
+16. **UI follows `docs/design-system.md`.** Tokens only (no raw colours, font
+    sizes, radii or shadows); Angular Material first, `pl-*` components for the rest.
 
 ## Agents (`.opencode/agent/`)
 

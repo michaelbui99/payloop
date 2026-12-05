@@ -22,7 +22,9 @@ Notes:
   DbUp runner with the `tenants` table and default tenant, tenant context and
   query-filter infrastructure, error-handling middleware, the design-first
   OpenAPI source under `api/` with Redocly lint and bundle, client generation,
-  test projects (including architecture tests). CI is deferred (spec section 8);
-  the same checks are documented commands for now.
+  the design-system foundation (`styles/` tokens and Material theme, self-hosted
+  fonts and icons, light/dark toggle; see `docs/design-system.md` §12), test
+  projects (including architecture tests). CI is deferred (spec section 8); the
+  same checks are documented commands for now.
 - `recurring-detection` was not in the original list, but is the core
   capability the other features build on, so it gets its own spec.
