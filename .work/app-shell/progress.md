@@ -1,13 +1,13 @@
 # Progress: app-shell
 
-Status: in-code-review    Round: 1    Branch: docs/app-shell
+Status: in-code-review    Round: 2    Branch: docs/app-shell
 Spec approved at: 82bd7a6
 
 ## Next step
 
-Implementation complete and all frontend gates pass (lint, 48 unit tests,
-build). Review round 1 has not run yet; next is `/review app-shell`. Then address
-findings.
+Round 1 findings are addressed (R1-01 fixed, R1-04 commented, R1-03 strengthened,
+R1-02/05/06 recorded for /finish) and the gates were re-run. Next is review round
+2.
 
 ## Plan
 
@@ -47,6 +47,26 @@ findings.
 - 2026-12-05: removed the `outline: none` rule on the focused page heading and
   main region so the global 2 px focus ring applies to every focusable element
   (NFR-1, design-system §11).
+- 2026-12-05 (round 1): R1-01 fixed with
+  `mat.strong-focus-indicators((border-color: var(--mat-sys-primary), border-width: 2px))`
+  in the `html` block of `_theme.scss`; the compiled CSS contains
+  `--mat-focus-indicator-display: block`, the 2 px border width and the primary
+  colour. The global `:focus-visible` rule stays for non-Material elements. A
+  source-level regression test asserts the mixin and values.
+- 2026-12-05 (round 1): R1-03 kept the source-read test but now covers all eight
+  category tokens and the strong-focus-indicator mixin. Reading `dist/` from a
+  unit test would depend on build order and hashed filenames, so the FR-8
+  wording adjustment is recorded for /finish instead.
+- 2026-12-05 (round 1): R1-04 took the cheap option: the ambient `node:fs` shim
+  keeps a `shortcut:` comment instead of a second tsconfig include.
+- 2026-12-05 (round 1): R1-02, R1-05 and R1-06 are docs fold-back items; added
+  explicitly to the checklist below rather than editing those living docs before
+  /finish.
+- 2026-12-05 (round 1): gates re-run after the fixes: `npm run lint` pass,
+  `npm test -- --no-watch` 49/49 pass, `npm run build` pass (no budget warning);
+  the built `styles-*.css` contains `--mat-focus-indicator-display: block`,
+  `--mat-focus-indicator-border-width: 2px` and
+  `--mat-focus-indicator-border-color: var(--mat-sys-primary)`.
 
 ## Fold-back (completed by /finish)
 
@@ -55,5 +75,15 @@ findings.
 - [ ] Spec sections 1-8 match the code and the committed OpenAPI bundle
 - [ ] `docs/domain.md` and `ARCHITECTURE.md` updated
 - [ ] New conventions added to `docs/conventions.md`
+- [ ] **R1-02:** amend `docs/features/project-scaffold.md` §2 ("minimal health
+      screen"), §7 US-4/AC-9 and NFR-6 so the health UI lives in Settings >
+      System status and points to app-shell AC-11 (app-shell §8 decision).
+- [ ] **R1-03:** amend app-shell FR-8 wording to "asserts the `--pl-*` token names
+      exist in the styles source files" (non-behavioural), since the test reads
+      the styles sources, not the compiled stylesheet.
+- [ ] **R1-05:** amend app-shell FR-2 to say "outline colour at the same 18 %
+      tint when no index" (non-behavioural, locks in the contrast-safe reading).
+- [ ] **R1-06:** fix the `docs/design-system.md` header note that still credits
+      `project-scaffold` for the styles implementation.
 - [ ] Remaining minor/nit findings reported to the human
 - [ ] Nothing else in `.work/<slug>/` is worth keeping
