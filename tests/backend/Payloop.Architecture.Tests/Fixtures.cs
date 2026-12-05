@@ -17,3 +17,12 @@ public sealed class BadApplicationService
 {
     public IQueryable<object> GetProfiles() => Array.Empty<object>().AsQueryable();
 }
+
+public interface IBankProfileRepository
+{
+}
+
+public sealed class BadRepositoryController(IBankProfileRepository repository)
+{
+    public IBankProfileRepository Repository { get; } = repository;
+}

@@ -77,6 +77,16 @@ describe('HealthScreen', () => {
     expect(fixture.nativeElement.querySelector('button')?.textContent).toContain('Retry');
   });
 
+  it('treats a 2xx response with a non-ok status as degraded', async () => {
+    const fixture = await render();
+
+    http.expectOne('/api/v1/health').flush({ status: 'degraded', database: 'down' });
+    await settle(fixture);
+
+    expect(text(fixture)).toContain('database is unreachable');
+    expect(fixture.nativeElement.querySelector('button')?.textContent).toContain('Retry');
+  });
+
   it('retries through the generated client', async () => {
     const fixture = await render();
 

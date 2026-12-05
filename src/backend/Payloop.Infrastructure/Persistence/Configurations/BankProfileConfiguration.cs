@@ -17,7 +17,14 @@ public sealed class BankProfileConfiguration : IEntityTypeConfiguration<BankProf
         builder.Property(profile => profile.Delimiter).HasColumnName("delimiter").IsRequired();
         builder.Property(profile => profile.DateFormat).HasColumnName("date_format").IsRequired();
         builder.Property(profile => profile.DecimalSeparator).HasColumnName("decimal_separator").IsRequired();
-        builder.Property(profile => profile.CreatedAt).HasColumnName("created_at");
+        builder.Property(profile => profile.CreatedAt)
+            .HasColumnName("created_at")
+            .HasDefaultValueSql("now()")
+            .ValueGeneratedOnAdd();
+        builder.HasOne<Tenant>()
+            .WithMany()
+            .HasForeignKey(profile => profile.TenantId)
+            .OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(profile => new { profile.TenantId, profile.Name }).IsUnique();
     }
 }

@@ -37,6 +37,10 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
                 StatusCodes.Status409Conflict,
                 new ProblemDetails { Title = "Conflict.", Detail = exception.Message });
         }
+        catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+        {
+            // The client went away; there is nobody to write a response to.
+        }
         catch (Exception exception)
         {
             logger.LogError(exception, "Unhandled exception");

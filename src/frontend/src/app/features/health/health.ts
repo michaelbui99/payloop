@@ -50,8 +50,8 @@ export class HealthScreen implements OnInit {
     this.view.set({ kind: 'loading' });
 
     try {
-      await this.api.invoke$Response(getHealth);
-      this.view.set({ kind: 'ok' });
+      const response = await this.api.invoke$Response(getHealth);
+      this.view.set(response.body.status === 'ok' ? { kind: 'ok' } : { kind: 'degraded' });
     } catch (error) {
       const apiError = error as ApiError;
       this.view.set(

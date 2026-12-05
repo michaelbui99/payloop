@@ -48,6 +48,21 @@ public sealed class LayeringTests
         Assert.DoesNotContain("Payloop.Application", references);
         Assert.DoesNotContain("Payloop.Infrastructure", references);
         Assert.DoesNotContain("Payloop.Api", references);
+        Assert.DoesNotContain("Payloop.Database", references);
+    }
+
+    [Fact] // AC-2: a controller must not inject a repository, even from a feature namespace.
+    public void Controllers_do_not_depend_on_repository_types()
+    {
+        Assert.Empty(RepositoryDependencies(ControllersIn(ApiAssembly)));
+    }
+
+    [Fact] // AC-2: the rule really fails a controller that injects a repository.
+    public void A_controller_injecting_a_repository_fails_the_rule()
+    {
+        var offenders = RepositoryDependencies([typeof(BadRepositoryController)]);
+
+        Assert.Contains(offenders, offender => offender.Contains(nameof(BadRepositoryController), StringComparison.Ordinal));
     }
 
     [Fact] // AC-2: the rule really fails a domain type depending on Application.
@@ -77,6 +92,30 @@ public sealed class LayeringTests
     }
 
     private static string ShortName(string typeName) => typeName[(typeName.LastIndexOf('.') + 1)..];
+
+    private static IEnumerable<Type> ControllersIn(Assembly assembly) =>
+        assembly.GetExportedTypes().Where(type => type.Namespace == "Payloop.Api.Controllers");
+
+    private static IReadOnlyList<string> RepositoryDependencies(IEnumerable<Type> controllerTypes)
+    {
+        var dependencies = new List<string>();
+        foreach (var type in controllerTypes)
+        {
+            var memberTypes = type
+                .GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .SelectMany(constructor => constructor.GetParameters().Select(parameter => parameter.ParameterType))
+                .Concat(type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+                    .Select(property => property.PropertyType))
+                .Concat(type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+                    .Select(field => field.FieldType));
+
+            dependencies.AddRange(memberTypes
+                .Where(memberType => memberType.Name.EndsWith("Repository", StringComparison.Ordinal))
+                .Select(memberType => $"{type.Name}.{memberType.Name}"));
+        }
+
+        return dependencies;
+    }
 
     private static IReadOnlyList<string> QueryableSignatures(Assembly assembly)
     {

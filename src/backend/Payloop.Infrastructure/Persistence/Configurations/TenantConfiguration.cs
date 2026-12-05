@@ -12,6 +12,9 @@ public sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
         builder.HasKey(tenant => tenant.Id);
         builder.Property(tenant => tenant.Id).HasColumnName("id");
         builder.Property(tenant => tenant.Name).HasColumnName("name").IsRequired();
-        builder.Property(tenant => tenant.CreatedAt).HasColumnName("created_at");
+        builder.Property(tenant => tenant.CreatedAt)
+            .HasColumnName("created_at")
+            .HasDefaultValueSql("now()")
+            .ValueGeneratedOnAdd();
     }
 }

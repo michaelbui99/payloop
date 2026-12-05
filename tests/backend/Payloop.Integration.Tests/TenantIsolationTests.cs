@@ -65,4 +65,31 @@ public sealed class TenantIsolationTests(PostgresFixture fixture) : IClassFixtur
         command.Parameters.AddWithValue(stampedProfileId);
         Assert.Equal(tenantB, (Guid)(await command.ExecuteScalarAsync(cancellationToken))!);
     }
+
+    [Fact] // BR-2, NFR-4: tenant_id is immutable once the row exists.
+    public async Task Changing_tenant_id_after_insert_throws()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var tenantA = Guid.CreateVersion7();
+        var tenantB = Guid.CreateVersion7();
+
+        await using (var context = DbContextFactory.Create(_connectionString, tenantA))
+        {
+            context.Tenants.Add(new Tenant { Id = tenantA, Name = "Tenant A" });
+            context.Tenants.Add(new Tenant { Id = tenantB, Name = "Tenant B" });
+            await context.SaveChangesAsync(cancellationToken);
+        }
+
+        await using (var context = DbContextFactory.Create(_connectionString, tenantA))
+        {
+            var profile = new BankProfile { Name = "Immutable tenant" };
+            context.BankProfiles.Add(profile);
+            await context.SaveChangesAsync(cancellationToken);
+
+            profile.TenantId = tenantB;
+
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                async () => await context.SaveChangesAsync(cancellationToken));
+        }
+    }
 }

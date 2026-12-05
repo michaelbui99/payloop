@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Payloop.Api.Middleware;
 using Payloop.Application.Exceptions;
 
@@ -56,6 +57,27 @@ public sealed class ExceptionMiddlewareTests
         Assert.Equal(500, response.Body.GetProperty("status").GetInt32());
         Assert.True(
             !response.Body.TryGetProperty("detail", out var detail) || detail.ValueKind == JsonValueKind.Null);
+    }
+
+    [Fact] // NFR-5: a client disconnect is not logged as an error or mapped to a response.
+    public async Task Request_cancellation_is_not_mapped_to_a_response()
+    {
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        await using var body = new MemoryStream();
+        var context = new DefaultHttpContext();
+        context.RequestAborted = cancellation.Token;
+        context.Response.Body = body;
+
+        var middleware = new ExceptionHandlingMiddleware(
+            _ => throw new OperationCanceledException(cancellation.Token),
+            NullLogger<ExceptionHandlingMiddleware>.Instance);
+
+        await middleware.InvokeAsync(context);
+
+        Assert.Equal(StatusCodes.Status200OK, context.Response.StatusCode);
+        Assert.Equal(0, body.Length);
     }
 
     private static async Task<(HttpStatusCode Status, string ContentType, JsonElement Body)> SendAsync(RequestDelegate action)

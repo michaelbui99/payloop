@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Payloop.Database;
+using Payloop.Domain.Entities;
 
 namespace Payloop.Integration.Tests;
 
@@ -21,6 +22,32 @@ public sealed class MigrationTests(PostgresFixture fixture) : IClassFixture<Post
         await using var command = new NpgsqlCommand("select count(*) from tenants where id = $1", connection);
         command.Parameters.AddWithValue(DefaultTenantId);
         Assert.Equal(1L, (long)(await command.ExecuteScalarAsync(TestContext.Current.CancellationToken))!);
+    }
+
+    [Fact] // NFR-1 / spec section 5: created_at is set by the database when not provided.
+    public async Task Created_at_is_set_by_the_database_when_not_provided()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var database = await TestDatabaseFactory.CreateAsync(fixture.ConnectionString);
+        var tenantId = Guid.CreateVersion7();
+        var before = DateTimeOffset.UtcNow;
+
+        await using (var context = DbContextFactory.Create(database.ConnectionString, tenantId))
+        {
+            context.Tenants.Add(new Tenant { Id = tenantId, Name = "Clock test" });
+            context.BankProfiles.Add(new BankProfile { Name = "Clock bank" });
+            await context.SaveChangesAsync(cancellationToken);
+        }
+
+        var after = DateTimeOffset.UtcNow;
+        await using var verify = DbContextFactory.Create(database.ConnectionString, tenantId);
+        var tenant = await verify.Tenants.SingleAsync(item => item.Id == tenantId, cancellationToken);
+        var profile = await verify.BankProfiles.SingleAsync(
+            item => item.Name == "Clock bank",
+            cancellationToken);
+
+        Assert.InRange(tenant.CreatedAt, before.AddSeconds(-1), after.AddSeconds(1));
+        Assert.InRange(profile.CreatedAt, before.AddSeconds(-1), after.AddSeconds(1));
     }
 
     [Fact] // NFR-1 / EF mapping: every mapped entity can be queried against the real schema.

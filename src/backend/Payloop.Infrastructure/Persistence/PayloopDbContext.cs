@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Payloop.Application.Abstractions;
 using Payloop.Domain;
 using Payloop.Domain.Entities;
@@ -18,6 +19,16 @@ public sealed class PayloopDbContext(DbContextOptions<PayloopDbContext> options,
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PayloopDbContext).Assembly);
         modelBuilder.Entity<BankProfile>().HasQueryFilter(profile => profile.TenantId == _tenantContext.TenantId);
+
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            if (typeof(ITenantOwned).IsAssignableFrom(entityType.ClrType))
+            {
+                entityType.FindProperty(nameof(ITenantOwned.TenantId))!
+                    .SetAfterSaveBehavior(PropertySaveBehavior.Throw);
+            }
+        }
+
         base.OnModelCreating(modelBuilder);
     }
 

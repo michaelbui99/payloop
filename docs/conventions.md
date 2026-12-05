@@ -55,6 +55,9 @@ Validation and errors:
 - Not-found and conflicts throw `NotFoundException` / `ConflictException`.
 - One middleware maps these to RFC 9457 `ProblemDetails`. Controllers do not
   catch exceptions to shape responses.
+- `ValidationException` / `NotFoundException` / `ConflictException` messages become
+  `ProblemDetails.detail` and must be safe to display: ids and field names only,
+  never bank values (merchant names, descriptions, amounts).
 
 Logging: `ILogger` with message templates. Never log transaction descriptions,
 counterparties, amounts or account numbers; log ids and counts.
