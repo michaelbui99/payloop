@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HealthScreen } from './features/health/health';
+import { Shell } from './core/layout/shell';
 
 @Component({
-  imports: [HealthScreen],
+  imports: [Shell],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

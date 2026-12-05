@@ -1,0 +1,92 @@
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to content</a>
+
+<mat-menu #themeMenu="matMenu">
+  @for (option of themeOptions; track option.value) {
+    <button
+      mat-menu-item
+      type="button"
+      role="menuitemradio"
+      [attr.aria-checked]="isSelected(option.value)"
+      (click)="theme.set(option.value)"
+    >
+      <span class="material-symbols-rounded" aria-hidden="true">{{
+        isSelected(option.value) ? 'radio_button_checked' : 'radio_button_unchecked'
+      }}</span>
+      <span>{{ option.label }}</span>
+    </button>
+  }
+</mat-menu>
+
+@switch (windowClass()) {
+  @case ('compact') {
+    <div class="shell compact">
+      <header class="top-bar">
+        <a routerLink="/dashboard" class="brand" aria-label="payloop home">
+          <img [src]="markSrc()" alt="" width="32" height="32" />
+          <span class="wordmark">payloop</span>
+        </a>
+        <button matIconButton type="button" aria-label="Theme" [matMenuTriggerFor]="themeMenu">
+          <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
+        </button>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <div class="content"><router-outlet /></div>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main">
+        @for (destination of destinations; track destination.path) {
+          <a
+            class="nav-item"
+            [routerLink]="destination.path"
+            routerLinkActive="selected"
+            ariaCurrentWhenActive="page"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">{{ destination.icon }}</span>
+            <span class="label">{{ destination.label }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+  }
+  @default {
+    <div class="shell side">
+      <aside class="side-nav" [class.drawer]="windowClass() === 'large'">
+        <a
+          routerLink="/dashboard"
+          class="brand logo"
+          [attr.aria-label]="windowClass() === 'large' ? null : 'payloop'"
+        >
+          <img [src]="markSrc()" alt="" width="32" height="32" />
+          @if (windowClass() === 'large') {
+            <span class="wordmark">payloop</span>
+          }
+        </a>
+
+        <nav class="nav-list" aria-label="Main">
+          @for (destination of destinations; track destination.path) {
+            <a
+              class="nav-item"
+              [routerLink]="destination.path"
+              routerLinkActive="selected"
+              ariaCurrentWhenActive="page"
+            >
+              <span class="material-symbols-rounded" aria-hidden="true">{{
+                destination.icon
+              }}</span>
+              <span class="label">{{ destination.label }}</span>
+            </a>
+          }
+        </nav>
+
+        <button matIconButton type="button" aria-label="Theme" [matMenuTriggerFor]="themeMenu">
+          <span class="material-symbols-rounded" aria-hidden="true">contrast</span>
+        </button>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <div class="content"><router-outlet /></div>
+      </main>
+    </div>
+  }
+}

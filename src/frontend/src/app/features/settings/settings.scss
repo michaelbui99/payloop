@@ -1,0 +1,27 @@
+.system-status {
+  margin-top: var(--pl-space-6);
+}
+
+.section-title {
+  font: var(--mat-sys-headline-small);
+  margin-bottom: var(--pl-space-3);
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  max-width: 24rem;
+}
+
+.ok {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  margin: 0;
+  font: var(--mat-sys-body-large);
+}
+
+.ok .material-symbols-rounded {
+  color: var(--pl-success);
+}
