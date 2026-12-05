@@ -5,11 +5,8 @@ Spec approved at: 46484f3cd926b9512335f5b810cdfa808f2b0945
 
 ## Next step
 
-Implementation is complete and handed back for review. The only unexecuted
-checks are the four Testcontainers tests (AC-3, AC-4, the AC-8 ok path): Docker
-is not installed here. Build, format, unit, architecture, middleware, endpoint
-coverage and degraded-health tests pass, as do lint, test and build on the
-frontend.
+Docker-backed verification is complete and the whole backend suite is green (19/19).
+Implementation is handed back for review; nothing is half-done.
 
 ## Plan
 
@@ -55,6 +52,14 @@ frontend.
 - 2026-12-04: `ARCHITECTURE.md` and `docs/domain.md` were checked against the
   code and needed no change: project layout, tenancy, DbUp, contract pipeline and
   the bank_profiles entity already match.
+- 2026-12-05: Docker became available (server 29.10.1) and the four
+  Testcontainers tests ran for real: `dotnet test src/backend/Payloop.slnx` is
+  green, 19 passed / 0 failed / 0 skipped across the four test projects
+  (Integration 10/10: AC-3 migrations, AC-4 tenant isolation, AC-8 ok and
+  degraded, AC-6 coverage, FR-1 middleware). No code or test change was needed.
+  Build and `dotnet format --verify-no-changes` re-run clean.
+- 2026-12-05: Angular check (read-only): `package.json` declares `^22.3.0`,
+  installed and latest stable are both 22.3.2, so nothing to upgrade.
 
 ## Fold-back (completed by /finish)
 
